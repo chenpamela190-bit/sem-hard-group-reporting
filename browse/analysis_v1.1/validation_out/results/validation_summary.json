@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-14 20:37 CST",
+  "protocol": "v1.2",
+  "complete": true,
+  "records": 12000,
+  "records_expected": 12000,
+  "no_report_total": 0,
+  "inferential_extension": "not run; withheld by pilot rule",
+  "co_primary_claims": {
+    "wrong_interpretation": "no improvement claim",
+    "squared_error": "detectable difference smaller than the prespecified minimum; no improvement claim",
+    "joint": "joint improvement not supported"
+  },
+  "pooled_unavailable_reason": null,
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261113,
+    "stratified_by": "configuration"
+  },
+  "cpu_hours": 0.87270361
+}

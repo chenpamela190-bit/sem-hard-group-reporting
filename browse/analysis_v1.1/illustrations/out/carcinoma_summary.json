@@ -1,0 +1,38 @@
+{
+  "dataset": "carcinoma",
+  "N": 118,
+  "J": 7,
+  "K": 3,
+  "model": "unrestricted local-independence LCA",
+  "loglik": -293.70497888,
+  "admissible_starts": 10,
+  "nonconverged_starts": 0,
+  "best_loglik_reached_twice": true,
+  "entropy": 0.92566739,
+  "avepp": [0.98045254, 0.88461003, 0.99539089],
+  "Q": [
+    [0.98045254, 0.01954746, 1.84726786e-69],
+    [0.04092849, 0.88461003, 0.07446148],
+    [0, 0.00460911, 0.99539089]
+  ],
+  "hard_summaries_defined": true,
+  "max_prevalence_discrepancy": 0.01321031,
+  "policy_permits_hard": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P3_plus": true
+  },
+  "fixed_point_diff": 0.00001347,
+  "bic_by_K": {
+    "K2": 706.07394475,
+    "K3": 697.13570413,
+    "K4": 726.46299342
+  },
+  "loglik_by_K": {
+    "K2": -317.25683769,
+    "K3": -293.70497888,
+    "K4": -289.28588503
+  }
+}

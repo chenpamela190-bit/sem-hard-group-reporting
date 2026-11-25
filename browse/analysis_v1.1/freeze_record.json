@@ -1,0 +1,80 @@
+{
+  "frozen_at": "2026-11-14 19:29:57 CST",
+  "protocol": "v1.2",
+  "pilot": {
+    "date": "2026-11-13 18:09 CST",
+    "scope": "BASIC_AUDIT_ONLY_inference_withheld_by_pilot_rule",
+    "starts_selected": 10,
+    "starts_counts": {
+      "pass_five_start_rule": 260,
+      "admissible_ten": 300,
+      "required": 285
+    },
+    "B_selected": null,
+    "B_counts": {
+      "ref_finite": 5,
+      "B199": 0,
+      "B499": 5
+    },
+    "B_required": 18,
+    "bootstrap_failure_rate": {
+      "five": 0.6262,
+      "ten": 0.6214
+    },
+    "projected_cpu_hours": {
+      "basic_only": 6.22,
+      "B199": 289.28,
+      "B499": 715.99,
+      "B999": 1427.18
+    },
+    "pilot_cpu_hours_used": 0.966,
+    "lca_start": "probabilities"
+  },
+  "validation_scope": {
+    "configurations": 24,
+    "replications": "2..501 (500 per configuration)",
+    "starts": 10,
+    "inferential_extension": "withheld by the pilot rule; P5 and Evaluation A are not run",
+    "evaluation_B": "run on all 12,000 datasets",
+    "cpu_hour_cap": 120,
+    "wallclock_hour_cap": 72,
+    "workers_max": 4,
+    "monte_carlo_intervals": {
+      "resamples": 2000,
+      "seed": 20261113
+    }
+  },
+  "software": {
+    "R": "R version 4.5.1 (2025-06-13)",
+    "platform": "aarch64-apple-darwin20",
+    "os": "macOS Tahoe 26.7.2",
+    "blas": "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib",
+    "rng": ["Mersenne-Twister", "Inversion", "Rejection"],
+    "packages": {
+      "mclust": "6.1.2",
+      "jsonlite": "2.0.0",
+      "mvtnorm": "1.3.3",
+      "poLCA": "1.6.0.2"
+    }
+  },
+  "code_sha256": {
+    "R/hadi_core.R": "8501e17ad56c8212bc4674f35668406e1fca40dbcbad3cccd7ad5eb1c3f90190",
+    "R/hadi_fit.R": "86f92d610780fd395bc5a5c6fad777acb7cc286ec0f1e16163a497c9514a43fb",
+    "R/hadi_generate.R": "c1629b235a3fcf5222a4267e0b0161f8a659aa2e160c8219af342aea96792224",
+    "R/hadi_pilot.R": "10ca1651cf1cb22d970a8f4607f4221c7008a2826782ced05a5f070d57f6627b",
+    "R/hadi_summarize.R": "f7efd56fc9ccff0e4ea5bd53aad535c9aeff03b20d94a9dc512e454c3c9a2b28",
+    "R/hadi_validate.R": "abedf5bccd0053bcb0a0a6ee69d446241750df5258696741fe93f3c812a3313e",
+    "03_run_validation.R": "3aa499a85392b377e93afb795f3f6a1dfa2c278650d1796239b7c463f2c92dda",
+    "04_summarize.R": "55e6223c2bd0c3af9a4d098a48f1f5f9f762ea0965b7044a6c4e35a587410437"
+  },
+  "document_sha256": {
+    "analysis_specification.json": "815cfb9bad2ff4e0099179f32dd2c94ad31537a4ffd581463732f3bedaadcef3",
+    "HADI_Prospective_Analysis_Protocol_v1.2.docx": "18532835784ed3578c79d03a099e0697db8fa3ffe6436f582282c72787b352fd",
+    "protocol_amendment_v1.1.json": "14cfb01291d49b246dde32d39caa1473c0a0383323d6747a27867e2c2ca0ccfe",
+    "protocol_amendment_v1.2.json": "abb265bc04bd6946a5c5d46e6715dcfa152449bca3804a202e0930e4955a9a17",
+    "LPA_design_truth.json": "5370380e5dcdc466305e70ef81a430bd0bbfeeefb984d2b5167e6a478843b5a0",
+    "LCA_design_truth.json": "547619faf245f11161626268ed74b7a4f6f54bf6d55bff879aa9e6bb4d8a7b10",
+    "population_truth_verification.json": "92b1339c95fe7caeb684188400b1d107ffde709c55f1cfb18ed4dc477ffb419c"
+  },
+  "deviations": "See protocol_amendment_v1.2 (validation replication 1 excluded) and implementation_notes.md."
+}

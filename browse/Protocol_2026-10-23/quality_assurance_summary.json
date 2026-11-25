@@ -1,0 +1,24 @@
+{
+  "status": "PROSPECTIVE_DESIGN_COMPLETE_PRE_PILOT",
+  "design_checks_passed": 448,
+  "design_checks_total": 448,
+  "population_truth_checks_passed": 16,
+  "pilot_performance_run": false,
+  "fitted_validation_run": false,
+  "document_QA": [
+    {
+      "file": "HADI_Prospective_Analysis_Protocol.docx",
+      "pages": 7,
+      "all_final_pages_visually_inspected": true,
+      "native_editable_equations": 16,
+      "sha256": "1c1c8f8f26e8e46c63b6101186a77ea27d3cc2605d8686c1aef881ea9d30170c"
+    },
+    {
+      "file": "HADI_Technical_Specification.docx",
+      "pages": 6,
+      "all_final_pages_visually_inspected": true,
+      "native_editable_equations": 44,
+      "sha256": "840bf059440b96367044bda732913745f60f92db9b268edc694f3dd9fc614a8e"
+    }
+  ]
+}

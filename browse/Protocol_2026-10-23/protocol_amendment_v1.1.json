@@ -1,0 +1,279 @@
+{
+ "version": "1.1",
+ "date": "2026-11-13",
+ "amends": "Version 1.0 dated 2026-10-23",
+ "status": "PRE_PILOT; no pilot or validation data generated; analysis_specification.json unchanged and remains the authoritative numeric input for all other settings",
+ "unchanged_inputs_sha256": {
+  "analysis_specification.json": "815cfb9bad2ff4e0099179f32dd2c94ad31537a4ffd581463732f3bedaadcef3",
+  "HADI_Prospective_Analysis_Protocol.docx (v1.0 as found 2026-11-13)": "6336ffb7644ac2eefd660d3a358a36d89a6d3152168eb5d62892782e5c244b91"
+ },
+ "amendment_1_minimum_effect": {
+  "applies_to": "both co-primary P4-versus-P3 outcomes (wrong-interpretation loss; contrast squared error)",
+  "relative_margin": 0.1,
+  "statistic": "M = L(P4) - 0.90*L(P3), equal-weight pooled over the 16 correctly specified configurations on common reportable datasets, both terms recomputed in each of the 2000 stratified paired resamples",
+  "claim_rule": "97.5% percentile interval for M wholly below zero",
+  "otherwise": "report unadjusted difference; no improvement claim"
+ },
+ "amendment_2_policy_false_reassurance": {
+  "status": "secondary, descriptive, no threshold; cannot rescue a failed co-primary claim",
+  "D0": "max over S of |T_s| / fixed benchmark tolerance, from stored design truth",
+  "clearly_inadequate": "D0 >= 1.25",
+  "clearly_adequate": "D0 <= 0.80",
+  "boundary": "0.80 < D0 < 1.25; reported separately",
+  "false_reassurance": "policy permits hard-summary vector; denominator 500 attempted datasets; clearly inadequate configurations",
+  "erroneous_refusal": "fitted model exists and policy falls back to direct summaries; denominator 500 attempted datasets; clearly adequate configurations",
+  "no_report": "shown separately; counts as neither",
+  "pooling": "equal configuration weight; stratified paired bootstrap 95% interval for P4 minus P3",
+  "policies": [
+   "P0",
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P3_plus",
+   "P5 (nested configurations only)"
+  ]
+ },
+ "configuration_zones": [
+  {
+   "id": "G01",
+   "target_S": [
+    0,
+    -0.16087388183296736,
+    0.3217477636659347
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.1,
+    0.1
+   ],
+   "D0": 3.217477636659347,
+   "zone": "clearly_inadequate"
+  },
+  {
+   "id": "G02",
+   "target_S": [
+    -0.014450118959197317,
+    -0.09944159837140495,
+    0.09645218125332793
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.1,
+    0.1
+   ],
+   "D0": 0.9944159837140495,
+   "zone": "boundary"
+  },
+  {
+   "id": "G03",
+   "target_S": [
+    -1.1002310174035301e-13,
+    -0.03119067945872989,
+    0.09357203837611822
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.1,
+    0.1
+   ],
+   "D0": 0.9357203837611822,
+   "zone": "boundary"
+  },
+  {
+   "id": "G04",
+   "target_S": [
+    -0.06666543005124353,
+    -0.6778881033113513,
+    0.8348293936802997
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.1,
+    0.1
+   ],
+   "D0": 8.348293936802996,
+   "zone": "clearly_inadequate"
+  },
+  {
+   "id": "G05",
+   "target_S": [
+    1.3772316620475067e-13,
+    0.14064653143879458,
+    0.28129306287789324
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.1,
+    0.1
+   ],
+   "D0": 2.812930628778932,
+   "zone": "clearly_inadequate"
+  },
+  {
+   "id": "G06",
+   "target_S": [
+    -0.029165198464320384,
+    0.3246701077102591,
+    0.3275059927174693
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.1,
+    0.1
+   ],
+   "D0": 3.2750599271746927,
+   "zone": "clearly_inadequate"
+  },
+  {
+   "id": "G07",
+   "target_S": [
+    7.511236077561989e-11,
+    -0.002830440195593642,
+    0.005660880391187126
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.1,
+    0.1
+   ],
+   "D0": 0.05660880391187126,
+   "zone": "clearly_adequate"
+  },
+  {
+   "id": "G08",
+   "target_S": [
+    -0.009226629363690037,
+    0.10861683663758669,
+    0.13223781872993637
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.1,
+    0.1
+   ],
+   "D0": 1.3223781872993636,
+   "zone": "clearly_inadequate"
+  },
+  {
+   "id": "C01",
+   "target_S": [
+    0.11773896719091237,
+    -0.015956599922934828,
+    0.12572074484568077
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "D0": 5.8869483595456185,
+   "zone": "clearly_inadequate"
+  },
+  {
+   "id": "C02",
+   "target_S": [
+    0.00036628632789975635,
+    3.939228281828362e-05,
+    9.871107462573574e-05
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "D0": 0.018314316394987817,
+   "zone": "clearly_adequate"
+  },
+  {
+   "id": "C03",
+   "target_S": [
+    0.017311540972064277,
+    0.004678916142051737,
+    0.03460129172416082
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "D0": 0.8655770486032138,
+   "zone": "boundary"
+  },
+  {
+   "id": "C04",
+   "target_S": [
+    -0.05928932335069298,
+    -0.026412904695762157,
+    0.08633940450434571
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "D0": 2.964466167534649,
+   "zone": "clearly_inadequate"
+  },
+  {
+   "id": "C05",
+   "target_S": [
+    -0.028233438154701446,
+    0.08525253149072265,
+    0.14649308555442728
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "D0": 2.929861711088545,
+   "zone": "clearly_inadequate"
+  },
+  {
+   "id": "C06",
+   "target_S": [
+    -0.0005272992929429565,
+    -0.0007147312878105772,
+    0.0010016279622365627
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "D0": 0.026364964647147826,
+   "zone": "clearly_adequate"
+  },
+  {
+   "id": "C07",
+   "target_S": [
+    0.0013164806935962448,
+    -3.4395950149084843e-06,
+    -0.0016210531719701555
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "D0": 0.06582403467981224,
+   "zone": "clearly_adequate"
+  },
+  {
+   "id": "C08",
+   "target_S": [
+    -0.008616752833843486,
+    0.07221904585434336,
+    0.07052640328470125
+   ],
+   "fixed_tolerances": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "D0": 1.444380917086867,
+   "zone": "clearly_inadequate"
+  }
+ ]
+}

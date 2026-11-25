@@ -1,0 +1,24 @@
+{
+ "version": "1.2",
+ "date": "2026-11-13",
+ "amends": "Version 1.1 (2026-11-13), itself amending Version 1.0 (2026-10-23)",
+ "status": "PRE_PILOT; pilot not run; analysis_specification.json unchanged",
+ "amendment_3_LCA_starts": {
+  "change": "LCA candidate starts use seeded random response probabilities (uniform draws normalised within item) with equal class weights; the first E-step gives the starting responsibilities",
+  "replaces": "seeded strictly positive random responsibilities",
+  "reason": "in code testing on scenario C04 (check seeds, not validation seeds), ten random-responsibility starts missed a higher log-likelihood maximum in 3 of 8 datasets (shortfalls 1.84, 0.25, <0.01); ten random-probability starts missed none; C01, C05, C06, C08 showed no difference in 8 datasets each",
+  "unchanged": "number of starts (5 or 10 by pilot rule), prefix property, convergence and admissibility rules"
+ },
+ "amendment_4_validation_replications": {
+  "change": "validation uses replications 2..501 in all 24 configurations; data seed = seed_data_base + 20000 * replication as before",
+  "reason": "deviation: on 2026-11-13, during code testing, validation replication 1 of G01, G03, G06, C02, C03, C04 was generated and fitted once each with its protocol seed",
+  "viewed": "log-likelihoods, iteration counts, alignment, mixing proportions, the three target values; for G03 also fitted means and four bootstrap matches",
+  "not_computed": "any policy outcome, loss, error rate or interval decision",
+  "seed_check": "20000*501 = 10,020,000 < 20,000,000 spacing between scenario bases; pilot and validation ranges remain disjoint"
+ },
+ "decision_recorded": "design otherwise unchanged; if the pilot rules withhold the inferential extension, that outcome is reported (author decision 2026-11-13)",
+ "sha256": {
+  "HADI_Prospective_Analysis_Protocol_v1.1.docx": "60a4ef558c44dc2966af1315bbf67f0f76a72b816fda5fe04d062a0e13a20873",
+  "HADI_Prospective_Analysis_Protocol_v1.2.docx": "18532835784ed3578c79d03a099e0697db8fa3ffe6436f582282c72787b352fd"
+ }
+}

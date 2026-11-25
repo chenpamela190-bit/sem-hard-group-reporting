@@ -1,0 +1,13 @@
+id,family,role,N,K,J,categories,shape,nested_inference,replications,seed_data_base
+PG01,LPA,development_only,250,2,6,,severity,False,25,120000000
+PG02,LPA,development_only,600,2,12,,severity,False,25,140000000
+PG03,LPA,development_only,600,3,9,,pattern,False,25,160000000
+PG04,LPA,development_only,250,3,6,,severity,False,25,180000000
+PG06,LPA,development_only,600,4,9,,pattern,False,25,200000000
+PG08,LPA,development_only,250,4,6,,pattern,False,25,220000000
+PC01,LCA,development_only,250,2,6,2,severity,False,25,240000000
+PC02,LCA,development_only,600,2,12,3,severity,False,25,260000000
+PC03,LCA,development_only,600,3,9,2,pattern,False,25,280000000
+PC04,LCA,development_only,250,3,6,3,severity,False,25,300000000
+PC06,LCA,development_only,600,4,9,3,pattern,False,25,320000000
+PC08,LCA,development_only,250,4,6,2,pattern,False,25,340000000

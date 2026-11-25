@@ -1,0 +1,6784 @@
+{
+  "version": "1.0 pre-pilot analysis specification",
+  "date": "2026-10-23",
+  "status": "PARAMETERS_SPECIFIED; NO_FITTED_VALIDATION_RESULTS; NOT_PREREGISTERED",
+  "pilot": {
+    "datasets": 300,
+    "configurations": 12,
+    "replications_each": 25,
+    "timing_interval_datasets": [
+      "PG01 reps1-5",
+      "PG03 reps1-5",
+      "PC01 reps1-5",
+      "PC03 reps1-5"
+    ],
+    "bootstrap_max_each": 999,
+    "bootstrap_candidates_prefix": [
+      199,
+      499,
+      999
+    ],
+    "cpu_hour_cap": 12,
+    "repeat_pilot": false,
+    "starts_rule": "choose5 only if at least95percent of all300 pilot cases have admissible5start and10start fits, per-observation LL gain<=1e-6, and all3 discrepancy changes<=.02*fixed_tau; otherwise choose10 if at least95percent have admissible10start fits; otherwise withhold inferential release",
+    "B_rule": "among20designated datasets require at least18 finite B999 endpoints; choose smallest199or499 with all3 90percent endpoints and primary95 endpoints within .1*fixed_tau of999 in at least18of20; otherwise999 if18of20 reference endpoints finite; otherwise withhold inferential release"
+  },
+  "validation": {
+    "configurations": 24,
+    "replications_each": 500,
+    "base_datasets": 12000,
+    "nested_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C08",
+      "G01",
+      "G02",
+      "G03",
+      "G08"
+    ],
+    "nested_datasets": 4000,
+    "bootstrap_B_selected_once_in_pilot": [
+      199,
+      499,
+      999
+    ],
+    "cpu_hour_cap": 120,
+    "workers_max": 4,
+    "wallclock_hour_cap": 72,
+    "replication_extension": false
+  },
+  "targets": {
+    "S": [
+      "pi_1 hard minus weighted",
+      "profile class1 item1 hard minus weighted",
+      "oriented (classK minus class1) item1 hard-versus-weighted contrast change"
+    ],
+    "LPA_scale": "population functional divided by SD_F(X1); estimator and every bootstrap recompute empirical SD",
+    "LCA_category": "highest labelled category C_j-1, with no numeric category mean",
+    "fixed_tolerances": {
+      "prevalence": 0.02,
+      "LPA_profile": 0.1,
+      "LPA_contrast": 0.1,
+      "LCA_profile": 0.05,
+      "LCA_contrast": 0.05
+    },
+    "boundary_grid_lambda": [
+      0.8,
+      1,
+      1.25
+    ],
+    "boundary_primary_tolerance": "lambda*abs(T_contrast); nuisance tau=max(fixed_tau,4*abs(T_nuisance))"
+  },
+  "fitting": {
+    "starts_candidates": [
+      5,
+      10
+    ],
+    "selected_once_in_pilot": true,
+    "iterations_max": 2000,
+    "relative_likelihood_tolerance": 1e-09,
+    "convergence_required": true,
+    "nonconverged_finite_candidates": "record as failed; ineligible for best-fit selection",
+    "best_replicated_ll_tolerance": 0.0001,
+    "minimum_weight": 1e-08,
+    "LCA_probability_lower_bound": 0,
+    "LCA_probability_upper_bound": 1,
+    "LCA_boundary_flag": 1e-08,
+    "LCA_boundary_action": "record boundary probabilities; do not clip or automatically exclude; assess finite-sample performance",
+    "gaussian_covariance_eigenvalue_min_relative_to_mean_diagonal": 1e-06,
+    "gaussian_covariance_condition_max": 100000000.0,
+    "posterior_row_sum_tolerance": 1e-08,
+    "loglik_recompute_absolute_per_observation_tolerance": 1e-07,
+    "exact_ties": "lowest fixed component identity; report tie mass",
+    "near_tie_threshold": 1e-10
+  },
+  "matching": {
+    "distance_LPA": "mean squared mean differences scaled by original-sample SDs",
+    "distance_LCA": "mean over items of sum over categories squared sqrt-probability differences",
+    "best_permutation": "exhaustive K! for K<=4; deterministic tie handling",
+    "ambiguity_ratio_min": 0.05,
+    "ambiguity_ratio": "(second_best_total_cost-best_total_cost)/max(second_best_total_cost,1e-12)",
+    "maximum_matched_distance_over_minimum_original_pair_distance": 0.5,
+    "original_minimum_pair_distance": {
+      "LPA": 0.1,
+      "LCA": 0.02
+    },
+    "minimum_modal_count": 5,
+    "minimum_weighted_count": 20,
+    "scope": "engineering availability gates, not proven statistical identification tests"
+  },
+  "intervals": {
+    "type": "percentile empirical inverse-CDF type1, same nested family for90 and95",
+    "failed_refits": "retain B in denominator; failed values assigned -infinity for lower endpoints and +infinity for upper endpoints",
+    "availability": "all required90 endpoints and primary95 endpoints finite and original fit/target/matching gates pass",
+    "global_adequate": "all3 signed90 intervals strictly inside their tolerances",
+    "confirmed_inadequate": "primary contrast95 interval entirely outside its tolerance; no simultaneous cellwise claim",
+    "otherwise": "indeterminate; unavailable if fitting/identity/numerical prerequisites fail"
+  },
+  "comparators": {
+    "P0": "hard whenever defined; direct fitted fallback if hard summaries unavailable; no report if original fit failed",
+    "P1": "hard if normalized entropy>=.80, otherwise direct fitted",
+    "P2": "hard if AvePP for relevant classes1andK each>=.70, otherwise direct fitted",
+    "P3": "hard if entropy>=.80 and relevant AvePP>=.70 and max whole-vector prevalence discrepancy<=.02, otherwise direct fitted",
+    "P4": "hard if all3 observed target discrepancies within fixed tolerances, otherwise direct fitted",
+    "P5": "hard only if global inferential adequacy established for fixed tolerances; all other states fall back to direct fitted",
+    "P6": "always direct fitted; reference, not a diagnostic competitor",
+    "P3_plus": "P3 AND absolute observed profile and contrast discrepancies within their fixed tolerances; secondary no-new-fit ablation"
+  },
+  "reporting_outcomes": {
+    "primary_truth": "generating oriented component contrast, not sample HADI",
+    "LPA_contrast_scale": "cR=orientation*(theta_R_K1-theta_R_11)/s_N; c0=orientation*(mu0_K1-mu0_11)/s0; both dimensionless",
+    "interpretation_margins": "c0 +/- .05 dimensionless for LPA, c0 +/- .025 probability for LCA",
+    "secondary_fixed_margins": {
+      "LPA": 0.5,
+      "LCA": 0.2
+    },
+    "wrong_interpretation": "I[(reported_contrast>margin)!=(true_contrast>margin)]",
+    "loss": "squared contrast error and full profile/prevalence errors, separately",
+    "no_report": "separate outcome; not coded as a correct report; conditional risks and denominators shown"
+  },
+  "release_screen": {
+    "error_counts_max_of500": 37,
+    "unavailable_count_max_of500": 25,
+    "pointwise_coverage90_min": "ceil(.90*m-2.5*sqrt(.09*m))",
+    "primary_coverage95_min": "ceil(.95*m-2.5*sqrt(.0475*m))",
+    "m500_coverage_counts": [
+      434,
+      463
+    ],
+    "claim": "operational Monte Carlo screen, not proof of exact5percent control",
+    "domain_rule": "all8prespecified nested configurations must pass; failure withholds blanket release; no favourable-domain selection"
+  },
+  "freeze": {
+    "before": "any sampling/fitting of validation data",
+    "requires": [
+      "pilot_decisions.json",
+      "oracle_truth.json with precision check",
+      "selected starts andB",
+      "exact code and design hashes",
+      "signed target set and comparator rules",
+      "resource projection"
+    ],
+    "may_change_after": "documented code bugs only; rerun all affected configurations with same seeds; method changes require a separate fresh validation decision"
+  },
+  "component_identity_assumption": "externally anchored component correspondence shared by all policies; true-parameter alignment supplies idealised correspondence, not numerical truth as decision predictors; operational discovery of target labels is not validated",
+  "practical_claims": {
+    "co_primary_pair": "P4 minus P3 whole-policy comparison",
+    "outcome_specific": "97.5percent interval entirely below zero for own loss difference",
+    "joint_dominance": "both97.5percent upper endpoints below zero",
+    "secondary_incremental_ablation": "P3_plus minus P3",
+    "MC_intervals": "2000 stratified paired resamples within configuration; equal weight16correct configurations"
+  },
+  "scenario_design": [
+    {
+      "id": "C01",
+      "role": "correct_specification_benchmark",
+      "K": 2,
+      "J": 6,
+      "categories": 2,
+      "N": 400,
+      "pi": [
+        0.5,
+        0.5
+      ],
+      "shape": "severity",
+      "amplitude": 0.65,
+      "item_intercept": [
+        -0.799138888888889,
+        -0.4765555555555556,
+        -0.15225000000000002,
+        0.1737777777777777,
+        0.5015277777777778,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.8098658727705014,
+            0.19013412722949863
+          ],
+          [
+            0.7552026790511602,
+            0.2447973209488398
+          ],
+          [
+            0.6904555721030539,
+            0.30954442789694614
+          ],
+          [
+            0.6168554116302936,
+            0.3831445883697065
+          ],
+          [
+            0.5370500196595129,
+            0.4629499803404871
+          ],
+          [
+            0.4548731328908967,
+            0.5451268671091033
+          ]
+        ],
+        [
+          [
+            0.5372157670901059,
+            0.4627842329098942
+          ],
+          [
+            0.45674726547445554,
+            0.5432527345255445
+          ],
+          [
+            0.37806957265819696,
+            0.621930427341803
+          ],
+          [
+            0.30496233147823093,
+            0.6950376685217691
+          ],
+          [
+            0.24021013884902032,
+            0.7597898611509797
+          ],
+          [
+            0.18527642271348155,
+            0.8147235772865185
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_fixed_K",
+      "family": "LCA",
+      "nested_inference": true,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        2
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 1,
+      "contrast_orientation": 1,
+      "scenario_index": 1,
+      "seed_data_base": 720000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 2
+    },
+    {
+      "id": "C02",
+      "role": "correct_specification_benchmark",
+      "K": 2,
+      "J": 12,
+      "categories": 3,
+      "N": 1200,
+      "pi": [
+        0.1,
+        0.9
+      ],
+      "shape": "severity",
+      "amplitude": 1.25,
+      "item_intercept": [
+        -0.7997847222222223,
+        -0.6536843434343435,
+        -0.507153409090909,
+        -0.3601919191919192,
+        -0.2127998737373737,
+        -0.06497727272727263,
+        0.08327588383838386,
+        0.23195959595959603,
+        0.38107386363636375,
+        0.5306186868686871,
+        0.6805940656565659,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.7756927181226864,
+            0.2114464421342438,
+            0.012860839743069785
+          ],
+          [
+            0.7475635865238264,
+            0.2358356169060703,
+            0.016600796570103254
+          ],
+          [
+            0.7168326874921604,
+            0.26182832829891217,
+            0.021338984208927478
+          ],
+          [
+            0.6835173739602752,
+            0.2891831301466567,
+            0.027299495893068067
+          ],
+          [
+            0.6477094640337845,
+            0.3175522475794987,
+            0.03473828838671679
+          ],
+          [
+            0.6095870476290249,
+            0.34647285814558726,
+            0.043940094225387874
+          ],
+          [
+            0.5694230359131077,
+            0.37536523588333603,
+            0.05521172820355624
+          ],
+          [
+            0.5275886123721034,
+            0.4035403298355019,
+            0.06887105779239466
+          ],
+          [
+            0.48454984812706614,
+            0.43021891138488166,
+            0.08523124048805228
+          ],
+          [
+            0.4408561947436312,
+            0.45456341012843965,
+            0.10458039512792919
+          ],
+          [
+            0.3971203950669925,
+            0.4757219583736901,
+            0.12715764655931744
+          ],
+          [
+            0.35399049582369263,
+            0.4928821332441514,
+            0.153127370932156
+          ]
+        ],
+        [
+          [
+            0.14746013015790815,
+            0.4896902816554222,
+            0.36284958818666957
+          ],
+          [
+            0.12286549558599677,
+            0.4722015380161418,
+            0.4049329663978616
+          ],
+          [
+            0.10134000925032298,
+            0.4509371091585406,
+            0.44772288159113643
+          ],
+          [
+            0.08276939112189896,
+            0.4266083594690957,
+            0.4906222494090053
+          ],
+          [
+            0.06696812419160014,
+            0.3999809312554876,
+            0.5330509445529122
+          ],
+          [
+            0.05369969423591874,
+            0.37182749917879654,
+            0.5744728065852848
+          ],
+          [
+            0.04269673209819583,
+            0.34288608197737075,
+            0.6144171859244334
+          ],
+          [
+            0.033679263670357944,
+            0.3138270137811276,
+            0.6524937225485143
+          ],
+          [
+            0.02636987780208634,
+            0.2852301020174188,
+            0.6884000201804948
+          ],
+          [
+            0.0205052454246344,
+            0.25757203141991475,
+            0.7219227231554509
+          ],
+          [
+            0.015843958473717078,
+            0.23122293332609656,
+            0.7529331082001863
+          ],
+          [
+            0.012171045747414313,
+            0.20645032604178434,
+            0.7813786282108014
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_fixed_K",
+      "family": "LCA",
+      "nested_inference": true,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        2
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 2,
+      "contrast_orientation": 1,
+      "scenario_index": 2,
+      "seed_data_base": 740000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 2
+    },
+    {
+      "id": "C03",
+      "role": "correct_specification_benchmark",
+      "K": 3,
+      "J": 9,
+      "categories": 2,
+      "N": 800,
+      "pi": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "pattern",
+      "amplitude": 1.25,
+      "item_intercept": [
+        -0.7996172839506174,
+        -0.5984691358024692,
+        -0.39655555555555555,
+        -0.1938765432098765,
+        0.009567901234567902,
+        0.21377777777777773,
+        0.41875308641975323,
+        0.624493827160494,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.885908941680553,
+            0.11409105831944694
+          ],
+          [
+            0.8639472617877249,
+            0.13605273821227515
+          ],
+          [
+            0.8384249803408096,
+            0.16157501965919038
+          ],
+          [
+            0.8090542386594869,
+            0.1909457613405131
+          ],
+          [
+            0.7756392183576253,
+            0.22436078164237472
+          ],
+          [
+            0.7381204238629866,
+            0.26187957613701346
+          ],
+          [
+            0.15859049560843053,
+            0.8414095043915695
+          ],
+          [
+            0.1330226050495903,
+            0.8669773949504097
+          ],
+          [
+            0.11095728256327264,
+            0.8890427174367274
+          ]
+        ],
+        [
+          [
+            0.885908941680553,
+            0.11409105831944694
+          ],
+          [
+            0.8639472617877249,
+            0.13605273821227515
+          ],
+          [
+            0.8384249803408096,
+            0.16157501965919038
+          ],
+          [
+            0.25805096382468873,
+            0.7419490361753113
+          ],
+          [
+            0.22104828458447012,
+            0.7789517154155299
+          ],
+          [
+            0.18789020385431088,
+            0.8121097961456891
+          ],
+          [
+            0.6966185185729281,
+            0.30338148142707194
+          ],
+          [
+            0.6514698035110561,
+            0.3485301964889439
+          ],
+          [
+            0.6032439339024783,
+            0.3967560660975217
+          ]
+        ],
+        [
+          [
+            0.3892697757348864,
+            0.6107302242651136
+          ],
+          [
+            0.3426446435448183,
+            0.6573553564551817
+          ],
+          [
+            0.29871080623441104,
+            0.701289193765589
+          ],
+          [
+            0.8090542386594869,
+            0.1909457613405131
+          ],
+          [
+            0.7756392183576253,
+            0.22436078164237472
+          ],
+          [
+            0.7381204238629866,
+            0.26187957613701346
+          ],
+          [
+            0.6966185185729281,
+            0.30338148142707194
+          ],
+          [
+            0.6514698035110561,
+            0.3485301964889439
+          ],
+          [
+            0.6032439339024783,
+            0.3967560660975217
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_fixed_K",
+      "family": "LCA",
+      "nested_inference": true,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        3
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 1,
+      "contrast_orientation": 1,
+      "scenario_index": 3,
+      "seed_data_base": 760000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3
+    },
+    {
+      "id": "C04",
+      "role": "correct_specification_benchmark",
+      "K": 3,
+      "J": 6,
+      "categories": 3,
+      "N": 400,
+      "pi": [
+        0.08,
+        0.46,
+        0.46
+      ],
+      "shape": "severity",
+      "amplitude": 0.65,
+      "item_intercept": [
+        -0.799138888888889,
+        -0.4765555555555556,
+        -0.15225000000000002,
+        0.1737777777777777,
+        0.5015277777777778,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.6799875957048689,
+            0.2920285294524463,
+            0.02798387484268488
+          ],
+          [
+            0.5982992596465485,
+            0.35476348961334014,
+            0.04693725074011122
+          ],
+          [
+            0.5075720816219008,
+            0.4162577114704682,
+            0.07617020690763096
+          ],
+          [
+            0.41249747627975286,
+            0.46868162455062695,
+            0.11882089916962013
+          ],
+          [
+            0.31931619725551025,
+            0.5035210089951361,
+            0.17716279374935368
+          ],
+          [
+            0.23449132530493444,
+            0.5140571409781508,
+            0.25145153371691464
+          ]
+        ],
+        [
+          [
+            0.4641893211152649,
+            0.4419309286152255,
+            0.09387975026950975
+          ],
+          [
+            0.37036707422251836,
+            0.48684171551576416,
+            0.1427912102617175
+          ],
+          [
+            0.28125315503683557,
+            0.5113248852076671,
+            0.20742195975549738
+          ],
+          [
+            0.20265926188949637,
+            0.5104556885190986,
+            0.28688504959140493
+          ],
+          [
+            0.1384604328216814,
+            0.4840132967638608,
+            0.3775262704144579
+          ],
+          [
+            0.08985005940330885,
+            0.4366545042899182,
+            0.4734954363067729
+          ]
+        ],
+        [
+          [
+            0.2436378711170748,
+            0.5142082122468623,
+            0.2421539166360629
+          ],
+          [
+            0.1721555803200757,
+            0.5016623157532873,
+            0.32618210392663693
+          ],
+          [
+            0.11554550122382762,
+            0.4656799375126529,
+            0.41877456126351953
+          ],
+          [
+            0.07385203991494099,
+            0.41237188478213044,
+            0.5137760753029286
+          ],
+          [
+            0.04514884652641212,
+            0.34987525481250564,
+            0.6049758986610823
+          ],
+          [
+            0.026545258948204066,
+            0.2859838462146457,
+            0.6874708948371503
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_fixed_K",
+      "family": "LCA",
+      "nested_inference": false,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        3
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 2,
+      "contrast_orientation": 1,
+      "scenario_index": 4,
+      "seed_data_base": 780000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3
+    },
+    {
+      "id": "C05",
+      "role": "correct_specification_benchmark",
+      "K": 4,
+      "J": 12,
+      "categories": 2,
+      "N": 1200,
+      "pi": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "shape": "pattern",
+      "amplitude": 0.65,
+      "item_intercept": [
+        -0.7997847222222223,
+        -0.6536843434343435,
+        -0.507153409090909,
+        -0.3601919191919192,
+        -0.2127998737373737,
+        -0.06497727272727263,
+        0.08327588383838386,
+        0.23195959595959603,
+        0.38107386363636375,
+        0.5306186868686871,
+        0.6805940656565659,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.5373763270710007,
+            0.4626236729289993
+          ],
+          [
+            0.500921084816656,
+            0.499078915183344
+          ],
+          [
+            0.4643489537405586,
+            0.5356510462594414
+          ],
+          [
+            0.4280508527133161,
+            0.5719491472866839
+          ],
+          [
+            0.3924083249652649,
+            0.6075916750347351
+          ],
+          [
+            0.35777768491629447,
+            0.6422223150837055
+          ],
+          [
+            0.324476269319939,
+            0.675523730680061
+          ],
+          [
+            0.29277186711962566,
+            0.7072281328803743
+          ],
+          [
+            0.2628759662751786,
+            0.7371240337248214
+          ],
+          [
+            0.23494097292598826,
+            0.7650590270740117
+          ],
+          [
+            0.20906111676605643,
+            0.7909388832339436
+          ],
+          [
+            0.18527642271348155,
+            0.8147235772865185
+          ]
+        ],
+        [
+          [
+            0.5373763270710007,
+            0.4626236729289993
+          ],
+          [
+            0.500921084816656,
+            0.499078915183344
+          ],
+          [
+            0.4643489537405586,
+            0.5356510462594414
+          ],
+          [
+            0.4280508527133161,
+            0.5719491472866839
+          ],
+          [
+            0.703245296088725,
+            0.296754703911275
+          ],
+          [
+            0.6715000208871549,
+            0.32849997911284506
+          ],
+          [
+            0.6380069389617051,
+            0.36199306103829487
+          ],
+          [
+            0.6030142408046445,
+            0.3969857591953555
+          ],
+          [
+            0.5668292540379574,
+            0.43317074596204264
+          ],
+          [
+            0.5298099326797394,
+            0.47019006732026053
+          ],
+          [
+            0.4923520801122986,
+            0.5076479198877014
+          ],
+          [
+            0.4548731328908967,
+            0.5451268671091033
+          ]
+        ],
+        [
+          [
+            0.8099653003145948,
+            0.19003469968540515
+          ],
+          [
+            0.7864543989928902,
+            0.21354560100710987
+          ],
+          [
+            0.7608150897222699,
+            0.23918491027773012
+          ],
+          [
+            0.7330577064540025,
+            0.2669422935459975
+          ],
+          [
+            0.3924083249652649,
+            0.6075916750347351
+          ],
+          [
+            0.35777768491629447,
+            0.6422223150837055
+          ],
+          [
+            0.324476269319939,
+            0.675523730680061
+          ],
+          [
+            0.29277186711962566,
+            0.7072281328803743
+          ],
+          [
+            0.5668292540379574,
+            0.43317074596204264
+          ],
+          [
+            0.5298099326797394,
+            0.47019006732026053
+          ],
+          [
+            0.4923520801122986,
+            0.5076479198877014
+          ],
+          [
+            0.4548731328908967,
+            0.5451268671091033
+          ]
+        ],
+        [
+          [
+            0.8099653003145948,
+            0.19003469968540515
+          ],
+          [
+            0.7864543989928902,
+            0.21354560100710987
+          ],
+          [
+            0.7608150897222699,
+            0.23918491027773012
+          ],
+          [
+            0.7330577064540025,
+            0.2669422935459975
+          ],
+          [
+            0.703245296088725,
+            0.296754703911275
+          ],
+          [
+            0.6715000208871549,
+            0.32849997911284506
+          ],
+          [
+            0.6380069389617051,
+            0.36199306103829487
+          ],
+          [
+            0.6030142408046445,
+            0.3969857591953555
+          ],
+          [
+            0.2628759662751786,
+            0.7371240337248214
+          ],
+          [
+            0.23494097292598826,
+            0.7650590270740117
+          ],
+          [
+            0.20906111676605643,
+            0.7909388832339436
+          ],
+          [
+            0.18527642271348155,
+            0.8147235772865185
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_fixed_K",
+      "family": "LCA",
+      "nested_inference": false,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        4
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 1,
+      "contrast_orientation": -1,
+      "scenario_index": 5,
+      "seed_data_base": 800000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 4
+    },
+    {
+      "id": "C06",
+      "role": "correct_specification_benchmark",
+      "K": 4,
+      "J": 9,
+      "categories": 3,
+      "N": 800,
+      "pi": [
+        0.08,
+        0.3066666666666667,
+        0.3066666666666667,
+        0.3066666666666667
+      ],
+      "shape": "pattern",
+      "amplitude": 1.25,
+      "item_intercept": [
+        -0.7996172839506174,
+        -0.5984691358024692,
+        -0.39655555555555555,
+        -0.1938765432098765,
+        0.009567901234567902,
+        0.21377777777777773,
+        0.41875308641975323,
+        0.624493827160494,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.1474301237162391,
+            0.489672618384442,
+            0.362897257899319
+          ],
+          [
+            0.11439081061689571,
+            0.4645882888848821,
+            0.42102090049822233
+          ],
+          [
+            0.08709352910817365,
+            0.4328654899045177,
+            0.4800409809873087
+          ],
+          [
+            0.06513130013391223,
+            0.39644158011253167,
+            0.5384271197535562
+          ],
+          [
+            0.04789741440336648,
+            0.35731917327252594,
+            0.5947834123241077
+          ],
+          [
+            0.03468353271225224,
+            0.31736190869699177,
+            0.6479545585907559
+          ],
+          [
+            0.024764314185436273,
+            0.27814894933470413,
+            0.6970867364798595
+          ],
+          [
+            0.017459427633198927,
+            0.2408979971199718,
+            0.7416425752468292
+          ],
+          [
+            0.012171045747414313,
+            0.20645032604178434,
+            0.7813786282108014
+          ]
+        ],
+        [
+          [
+            0.1474301237162391,
+            0.489672618384442,
+            0.362897257899319
+          ],
+          [
+            0.11439081061689571,
+            0.4645882888848821,
+            0.42102090049822233
+          ],
+          [
+            0.08709352910817365,
+            0.4328654899045177,
+            0.4800409809873087
+          ],
+          [
+            0.6429476094291333,
+            0.32123941921488164,
+            0.03581297135598517
+          ],
+          [
+            0.5896113003830701,
+            0.36105539962057265,
+            0.049333299996357265
+          ],
+          [
+            0.5327726032357913,
+            0.4001632045738761,
+            0.0670641921903325
+          ],
+          [
+            0.4735674953139843,
+            0.436613137628343,
+            0.0898193670576728
+          ],
+          [
+            0.41342986722356495,
+            0.4682403439572617,
+            0.11832978881917339
+          ],
+          [
+            0.35399049582369263,
+            0.4928821332441514,
+            0.153127370932156
+          ]
+        ],
+        [
+          [
+            0.7756619129380579,
+            0.2114734507193607,
+            0.012864636342581458
+          ],
+          [
+            0.7362792194164544,
+            0.24546154248039193,
+            0.01825923810315368
+          ],
+          [
+            0.6919885532510511,
+            0.282312286844475,
+            0.025699159904473932
+          ],
+          [
+            0.06513130013391223,
+            0.39644158011253167,
+            0.5384271197535562
+          ],
+          [
+            0.04789741440336648,
+            0.35731917327252594,
+            0.5947834123241077
+          ],
+          [
+            0.03468353271225224,
+            0.31736190869699177,
+            0.6479545585907559
+          ],
+          [
+            0.4735674953139843,
+            0.436613137628343,
+            0.0898193670576728
+          ],
+          [
+            0.41342986722356495,
+            0.4682403439572617,
+            0.11832978881917339
+          ],
+          [
+            0.35399049582369263,
+            0.4928821332441514,
+            0.153127370932156
+          ]
+        ],
+        [
+          [
+            0.7756619129380579,
+            0.2114734507193607,
+            0.012864636342581458
+          ],
+          [
+            0.7362792194164544,
+            0.24546154248039193,
+            0.01825923810315368
+          ],
+          [
+            0.6919885532510511,
+            0.282312286844475,
+            0.025699159904473932
+          ],
+          [
+            0.6429476094291333,
+            0.32123941921488164,
+            0.03581297135598517
+          ],
+          [
+            0.5896113003830701,
+            0.36105539962057265,
+            0.049333299996357265
+          ],
+          [
+            0.5327726032357913,
+            0.4001632045738761,
+            0.0670641921903325
+          ],
+          [
+            0.024764314185436273,
+            0.27814894933470413,
+            0.6970867364798595
+          ],
+          [
+            0.017459427633198927,
+            0.2408979971199718,
+            0.7416425752468292
+          ],
+          [
+            0.012171045747414313,
+            0.20645032604178434,
+            0.7813786282108014
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_fixed_K",
+      "family": "LCA",
+      "nested_inference": false,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        4
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 2,
+      "contrast_orientation": -1,
+      "scenario_index": 6,
+      "seed_data_base": 820000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 4
+    },
+    {
+      "id": "C07",
+      "role": "correct_specification_benchmark",
+      "K": 3,
+      "J": 12,
+      "categories": 3,
+      "N": 1200,
+      "pi": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "severity",
+      "amplitude": 2.0,
+      "item_intercept": [
+        -0.7997847222222223,
+        -0.6536843434343435,
+        -0.507153409090909,
+        -0.3601919191919192,
+        -0.2127998737373737,
+        -0.06497727272727263,
+        0.08327588383838386,
+        0.23195959595959603,
+        0.38107386363636375,
+        0.5306186868686871,
+        0.6805940656565659,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.9228070107049089,
+            0.0758035904146791,
+            0.0013893988804118955
+          ],
+          [
+            0.9115076303349546,
+            0.08665423407280617,
+            0.0018381355922392959
+          ],
+          [
+            0.8986560385663217,
+            0.09891463494683983,
+            0.0024293264868385485
+          ],
+          [
+            0.884078324531724,
+            0.1127151679728582,
+            0.0032065074954178555
+          ],
+          [
+            0.8675945502814528,
+            0.12817991731932868,
+            0.0042255323992183855
+          ],
+          [
+            0.8490234024363941,
+            0.14541907337308124,
+            0.00555752419052474
+          ],
+          [
+            0.8281885840682879,
+            0.16451915842999953,
+            0.007292257501712612
+          ],
+          [
+            0.8049271714653948,
+            0.18553093919868727,
+            0.009541889335917746
+          ],
+          [
+            0.7791000546088301,
+            0.2084550849820215,
+            0.012444860409148294
+          ],
+          [
+            0.7506043984637875,
+            0.2332259417300913,
+            0.016169659806121083
+          ],
+          [
+            0.7193877916142051,
+            0.2596942256578017,
+            0.02091798272799327
+          ],
+          [
+            0.6854633884458027,
+            0.2876099857621116,
+            0.026926625792085795
+          ]
+        ],
+        [
+          [
+            0.4643780929661202,
+            0.44182521103514505,
+            0.09379669599873465
+          ],
+          [
+            0.42164958921629925,
+            0.46428113742068033,
+            0.11406927336302039
+          ],
+          [
+            0.3791430726998032,
+            0.4833592786557982,
+            0.13749764864439867
+          ],
+          [
+            0.3374658481236382,
+            0.49833492705525856,
+            0.1641992248211032
+          ],
+          [
+            0.2972133173485855,
+            0.5085940974755061,
+            0.1941925851759084
+          ],
+          [
+            0.2589363955990044,
+            0.5136824032522221,
+            0.22738120114877347
+          ],
+          [
+            0.2231112766157695,
+            0.5133441762683956,
+            0.26354454711583486
+          ],
+          [
+            0.19011489701884612,
+            0.5075464361341145,
+            0.3023386668470393
+          ],
+          [
+            0.16020875358308778,
+            0.4964841395036899,
+            0.3433071069132224
+          ],
+          [
+            0.13353255808226924,
+            0.4805657308078342,
+            0.3859017111098967
+          ],
+          [
+            0.11010781368843227,
+            0.46038084731327705,
+            0.42951133899829064
+          ],
+          [
+            0.08985005940330885,
+            0.4366545042899182,
+            0.4734954363067729
+          ]
+        ],
+        [
+          [
+            0.025564611348940336,
+            0.28172010610521225,
+            0.6927152825458475
+          ],
+          [
+            0.01998162315309035,
+            0.2548355431204668,
+            0.7251828337264428
+          ],
+          [
+            0.015523816477914407,
+            0.22922675847499746,
+            0.7552494250470881
+          ],
+          [
+            0.01199358980188016,
+            0.20513537919080532,
+            0.7828710310073145
+          ],
+          [
+            0.009218932197529893,
+            0.18271893286766686,
+            0.8080621349348032
+          ],
+          [
+            0.007053093897956195,
+            0.16206197784977472,
+            0.8308849282522692
+          ],
+          [
+            0.005373051571186424,
+            0.1431884559686511,
+            0.8514384924601625
+          ],
+          [
+            0.004077241082840173,
+            0.12607410805782837,
+            0.8698486508593314
+          ],
+          [
+            0.003082934630681419,
+            0.11065813146374384,
+            0.8862589339055749
+          ],
+          [
+            0.0023235398258638442,
+            0.09685356895503998,
+            0.9008228912190963
+          ],
+          [
+            0.0017460084284434557,
+            0.08455617387938398,
+            0.9136978176921726
+          ],
+          [
+            0.001308468441585819,
+            0.07365168841343367,
+            0.9250398431449806
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_fixed_K",
+      "family": "LCA",
+      "nested_inference": false,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        3
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 2,
+      "contrast_orientation": 1,
+      "scenario_index": 7,
+      "seed_data_base": 840000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3
+    },
+    {
+      "id": "C08",
+      "role": "correct_specification_benchmark",
+      "K": 4,
+      "J": 6,
+      "categories": 2,
+      "N": 400,
+      "pi": [
+        0.08,
+        0.3066666666666667,
+        0.3066666666666667,
+        0.3066666666666667
+      ],
+      "shape": "pattern",
+      "amplitude": 2.0,
+      "item_intercept": [
+        -0.799138888888889,
+        -0.4765555555555556,
+        -0.15225000000000002,
+        0.1737777777777777,
+        0.5015277777777778,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.23132206504416164,
+            0.7686779349558384
+          ],
+          [
+            0.1789548673404402,
+            0.8210451326595598
+          ],
+          [
+            0.1361372892793864,
+            0.8638627107206136
+          ],
+          [
+            0.10213009191112299,
+            0.897869908088877
+          ],
+          [
+            0.07575114649891335,
+            0.9242488535010867
+          ],
+          [
+            0.0556718021106829,
+            0.9443281978893171
+          ]
+        ],
+        [
+          [
+            0.23132206504416164,
+            0.7686779349558384
+          ],
+          [
+            0.1789548673404402,
+            0.8210451326595598
+          ],
+          [
+            0.8958788437720829,
+            0.10412115622791708
+          ],
+          [
+            0.8613110706493114,
+            0.1386889293506886
+          ],
+          [
+            0.8173465029941063,
+            0.18265349700589376
+          ],
+          [
+            0.7629642134640099,
+            0.2370357865359901
+          ]
+        ],
+        [
+          [
+            0.9426292735382155,
+            0.05737072646178451
+          ],
+          [
+            0.9224818469336784,
+            0.07751815306632164
+          ],
+          [
+            0.1361372892793864,
+            0.8638627107206136
+          ],
+          [
+            0.10213009191112299,
+            0.897869908088877
+          ],
+          [
+            0.8173465029941063,
+            0.18265349700589376
+          ],
+          [
+            0.7629642134640099,
+            0.2370357865359901
+          ]
+        ],
+        [
+          [
+            0.9426292735382155,
+            0.05737072646178451
+          ],
+          [
+            0.9224818469336784,
+            0.07751815306632164
+          ],
+          [
+            0.8958788437720829,
+            0.10412115622791708
+          ],
+          [
+            0.8613110706493114,
+            0.1386889293506886
+          ],
+          [
+            0.07575114649891335,
+            0.9242488535010867
+          ],
+          [
+            0.0556718021106829,
+            0.9443281978893171
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_fixed_K",
+      "family": "LCA",
+      "nested_inference": true,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        4
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 1,
+      "contrast_orientation": -1,
+      "scenario_index": 8,
+      "seed_data_base": 860000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 4
+    },
+    {
+      "id": "C09",
+      "role": "local_dependence_stress_no_class_specific_coverage_claim",
+      "K": 3,
+      "J": 9,
+      "categories": 2,
+      "N": 800,
+      "pi": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "pattern",
+      "amplitude": 1.25,
+      "item_intercept": [
+        -0.7996172839506174,
+        -0.5984691358024692,
+        -0.39655555555555555,
+        -0.1938765432098765,
+        0.009567901234567902,
+        0.21377777777777773,
+        0.41875308641975323,
+        0.624493827160494,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.885908941680553,
+            0.11409105831944694
+          ],
+          [
+            0.8639472617877249,
+            0.13605273821227515
+          ],
+          [
+            0.8384249803408096,
+            0.16157501965919038
+          ],
+          [
+            0.8090542386594869,
+            0.1909457613405131
+          ],
+          [
+            0.7756392183576253,
+            0.22436078164237472
+          ],
+          [
+            0.7381204238629866,
+            0.26187957613701346
+          ],
+          [
+            0.15859049560843053,
+            0.8414095043915695
+          ],
+          [
+            0.1330226050495903,
+            0.8669773949504097
+          ],
+          [
+            0.11095728256327264,
+            0.8890427174367274
+          ]
+        ],
+        [
+          [
+            0.885908941680553,
+            0.11409105831944694
+          ],
+          [
+            0.8639472617877249,
+            0.13605273821227515
+          ],
+          [
+            0.8384249803408096,
+            0.16157501965919038
+          ],
+          [
+            0.25805096382468873,
+            0.7419490361753113
+          ],
+          [
+            0.22104828458447012,
+            0.7789517154155299
+          ],
+          [
+            0.18789020385431088,
+            0.8121097961456891
+          ],
+          [
+            0.6966185185729281,
+            0.30338148142707194
+          ],
+          [
+            0.6514698035110561,
+            0.3485301964889439
+          ],
+          [
+            0.6032439339024783,
+            0.3967560660975217
+          ]
+        ],
+        [
+          [
+            0.3892697757348864,
+            0.6107302242651136
+          ],
+          [
+            0.3426446435448183,
+            0.6573553564551817
+          ],
+          [
+            0.29871080623441104,
+            0.701289193765589
+          ],
+          [
+            0.8090542386594869,
+            0.1909457613405131
+          ],
+          [
+            0.7756392183576253,
+            0.22436078164237472
+          ],
+          [
+            0.7381204238629866,
+            0.26187957613701346
+          ],
+          [
+            0.6966185185729281,
+            0.30338148142707194
+          ],
+          [
+            0.6514698035110561,
+            0.3485301964889439
+          ],
+          [
+            0.6032439339024783,
+            0.3967560660975217
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_K3",
+      "family": "LCA",
+      "nested_inference": false,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        3
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 1,
+      "contrast_orientation": 1,
+      "base": "C03",
+      "pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "equal_category_loglinear_coefficient": 0.7,
+      "pair_tables": [
+        {
+          "items_1_based": [
+            1,
+            2
+          ],
+          "probability_by_class": [
+            [
+              [
+                0.8602636687407617,
+                0.06727372860880322
+              ],
+              [
+                0.05501586784341043,
+                0.017446734807024713
+              ]
+            ],
+            [
+              [
+                0.8602636687407617,
+                0.06727372860880322
+              ],
+              [
+                0.05501586784341043,
+                0.017446734807024713
+              ]
+            ],
+            [
+              [
+                0.17416426762060944,
+                0.16592398882533665
+              ],
+              [
+                0.13569118926569668,
+                0.5242205542883571
+              ]
+            ]
+          ]
+        },
+        {
+          "items_1_based": [
+            4,
+            5
+          ],
+          "probability_by_class": [
+            [
+              [
+                0.7523832437280487,
+                0.10807373525206129
+              ],
+              [
+                0.0881790391614465,
+                0.051363981858443465
+              ]
+            ],
+            [
+              [
+                0.06988303184208397,
+                0.12228944954514344
+              ],
+              [
+                0.09977786124744195,
+                0.7080496573653307
+              ]
+            ],
+            [
+              [
+                0.7523832437280487,
+                0.10807373525206129
+              ],
+              [
+                0.0881790391614465,
+                0.051363981858443465
+              ]
+            ]
+          ]
+        },
+        {
+          "items_1_based": [
+            7,
+            8
+          ],
+          "probability_by_class": [
+            [
+              [
+                0.024125351254184215,
+                0.07808180303899676
+              ],
+              [
+                0.06356203087799836,
+                0.8342308148288208
+              ]
+            ],
+            [
+              [
+                0.583115595255858,
+                0.15491541688459878
+              ],
+              [
+                0.12610798071067925,
+                0.13586100714886395
+              ]
+            ],
+            [
+              [
+                0.583115595255858,
+                0.15491541688459878
+              ],
+              [
+                0.12610798071067925,
+                0.13586100714886395
+              ]
+            ]
+          ]
+        }
+      ],
+      "actual_component_marginals": [
+        [
+          [
+            0.9275373973495649,
+            0.07246260265043514
+          ],
+          [
+            0.915279536584172,
+            0.08472046341582794
+          ],
+          [
+            0.8384249803408096,
+            0.16157501965919038
+          ],
+          [
+            0.86045697898011,
+            0.13954302101988997
+          ],
+          [
+            0.8405622828894952,
+            0.15943771711050475
+          ],
+          [
+            0.7381204238629866,
+            0.26187957613701346
+          ],
+          [
+            0.10220715429318097,
+            0.8977928457068192
+          ],
+          [
+            0.08768738213218258,
+            0.9123126178678176
+          ],
+          [
+            0.11095728256327264,
+            0.8890427174367274
+          ]
+        ],
+        [
+          [
+            0.9275373973495649,
+            0.07246260265043514
+          ],
+          [
+            0.915279536584172,
+            0.08472046341582794
+          ],
+          [
+            0.8384249803408096,
+            0.16157501965919038
+          ],
+          [
+            0.19217248138722742,
+            0.8078275186127726
+          ],
+          [
+            0.16966089308952592,
+            0.8303391069104741
+          ],
+          [
+            0.18789020385431088,
+            0.8121097961456891
+          ],
+          [
+            0.7380310121404567,
+            0.2619689878595432
+          ],
+          [
+            0.7092235759665373,
+            0.2907764240334627
+          ],
+          [
+            0.6032439339024783,
+            0.3967560660975217
+          ]
+        ],
+        [
+          [
+            0.3400882564459461,
+            0.6599117435540538
+          ],
+          [
+            0.3098554568863061,
+            0.6901445431136938
+          ],
+          [
+            0.29871080623441104,
+            0.701289193765589
+          ],
+          [
+            0.86045697898011,
+            0.13954302101988997
+          ],
+          [
+            0.8405622828894952,
+            0.15943771711050475
+          ],
+          [
+            0.7381204238629866,
+            0.26187957613701346
+          ],
+          [
+            0.7380310121404567,
+            0.2619689878595432
+          ],
+          [
+            0.7092235759665373,
+            0.2907764240334627
+          ],
+          [
+            0.6032439339024783,
+            0.3967560660975217
+          ]
+        ]
+      ],
+      "scenario_index": 9,
+      "seed_data_base": 880000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3
+    },
+    {
+      "id": "C10",
+      "role": "local_dependence_stress_no_class_specific_coverage_claim",
+      "K": 4,
+      "J": 6,
+      "categories": 3,
+      "N": 400,
+      "pi": [
+        0.08,
+        0.3066666666666667,
+        0.3066666666666667,
+        0.3066666666666667
+      ],
+      "shape": "pattern",
+      "amplitude": 1.25,
+      "item_intercept": [
+        -0.799138888888889,
+        -0.4765555555555556,
+        -0.15225000000000002,
+        0.1737777777777777,
+        0.5015277777777778,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.14734441410752797,
+            0.4896221203188289,
+            0.36303346557364313
+          ],
+          [
+            0.09723052294788623,
+            0.4460937486569584,
+            0.4566757283951555
+          ],
+          [
+            0.06123691890986554,
+            0.388580462015009,
+            0.5501826190751254
+          ],
+          [
+            0.03698634123736681,
+            0.3251629582027392,
+            0.637850700559894
+          ],
+          [
+            0.02154340711132587,
+            0.26285370246423534,
+            0.7156028904244388
+          ],
+          [
+            0.012171045747414313,
+            0.20645032604178434,
+            0.7813786282108014
+          ]
+        ],
+        [
+          [
+            0.14734441410752797,
+            0.4896221203188289,
+            0.36303346557364313
+          ],
+          [
+            0.09723052294788623,
+            0.4460937486569584,
+            0.4566757283951555
+          ],
+          [
+            0.6323472720722437,
+            0.32937230080557045,
+            0.03828042712218581
+          ],
+          [
+            0.5441156537517029,
+            0.392658234359382,
+            0.06322611188891492
+          ],
+          [
+            0.44936914383257964,
+            0.4500562047290916,
+            0.10057465143832861
+          ],
+          [
+            0.35399049582369263,
+            0.4928821332441514,
+            0.153127370932156
+          ]
+        ],
+        [
+          [
+            0.7755738801026043,
+            0.2115506303618827,
+            0.01287548953551315
+          ],
+          [
+            0.7100996304669356,
+            0.2674278283136172,
+            0.0224725412194473
+          ],
+          [
+            0.06123691890986554,
+            0.388580462015009,
+            0.5501826190751254
+          ],
+          [
+            0.03698634123736681,
+            0.3251629582027392,
+            0.637850700559894
+          ],
+          [
+            0.44936914383257964,
+            0.4500562047290916,
+            0.10057465143832861
+          ],
+          [
+            0.35399049582369263,
+            0.4928821332441514,
+            0.153127370932156
+          ]
+        ],
+        [
+          [
+            0.7755738801026043,
+            0.2115506303618827,
+            0.01287548953551315
+          ],
+          [
+            0.7100996304669356,
+            0.2674278283136172,
+            0.0224725412194473
+          ],
+          [
+            0.6323472720722437,
+            0.32937230080557045,
+            0.03828042712218581
+          ],
+          [
+            0.5441156537517029,
+            0.392658234359382,
+            0.06322611188891492
+          ],
+          [
+            0.02154340711132587,
+            0.26285370246423534,
+            0.7156028904244388
+          ],
+          [
+            0.012171045747414313,
+            0.20645032604178434,
+            0.7813786282108014
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_K4",
+      "family": "LCA",
+      "nested_inference": false,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        4
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 2,
+      "contrast_orientation": -1,
+      "base": "C06",
+      "pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "equal_category_loglinear_coefficient": 0.7,
+      "pair_tables": [
+        {
+          "items_1_based": [
+            1,
+            2
+          ],
+          "probability_by_class": [
+            [
+              [
+                0.020548079648373966,
+                0.04681538710835771,
+                0.047925914837804666
+              ],
+              [
+                0.033907241322853436,
+                0.3132723826961271,
+                0.15925671959291918
+              ],
+              [
+                0.02514074183875052,
+                0.11534575183634622,
+                0.2377877811184672
+              ]
+            ],
+            [
+              [
+                0.020548079648373966,
+                0.04681538710835771,
+                0.047925914837804666
+              ],
+              [
+                0.033907241322853436,
+                0.3132723826961271,
+                0.15925671959291918
+              ],
+              [
+                0.02514074183875052,
+                0.11534575183634622,
+                0.2377877811184672
+              ]
+            ],
+            [
+              [
+                0.686308551700604,
+                0.12835139229070708,
+                0.01078564625085988
+              ],
+              [
+                0.09296177819596171,
+                0.07050142102366593,
+                0.002941963779037822
+              ],
+              [
+                0.005657881521398967,
+                0.0021307925017909498,
+                0.00036057273597372383
+              ]
+            ],
+            [
+              [
+                0.686308551700604,
+                0.12835139229070708,
+                0.01078564625085988
+              ],
+              [
+                0.09296177819596171,
+                0.07050142102366593,
+                0.002941963779037822
+              ],
+              [
+                0.005657881521398967,
+                0.0021307925017909498,
+                0.00036057273597372383
+              ]
+            ]
+          ]
+        },
+        {
+          "items_1_based": [
+            3,
+            4
+          ],
+          "probability_by_class": [
+            [
+              [
+                0.0030690166687626606,
+                0.013398395818245971,
+                0.026282748214261242
+              ],
+              [
+                0.009670762968837622,
+                0.17120899183587074,
+                0.1667778625367194
+              ],
+              [
+                0.013692622812426183,
+                0.12037778245404482,
+                0.47552181669083143
+              ]
+            ],
+            [
+              [
+                0.4674098608402995,
+                0.16750015839044805,
+                0.02697099622292028
+              ],
+              [
+                0.12089912486619175,
+                0.17569232237402282,
+                0.014048450073722608
+              ],
+              [
+                0.01405118198238613,
+                0.010139962469052254,
+                0.0032879427809566625
+              ]
+            ],
+            [
+              [
+                0.0030690166687626606,
+                0.013398395818245971,
+                0.026282748214261242
+              ],
+              [
+                0.009670762968837622,
+                0.17120899183587074,
+                0.1667778625367194
+              ],
+              [
+                0.013692622812426183,
+                0.12037778245404482,
+                0.47552181669083143
+              ]
+            ],
+            [
+              [
+                0.4674098608402995,
+                0.16750015839044805,
+                0.02697099622292028
+              ],
+              [
+                0.12089912486619175,
+                0.17569232237402282,
+                0.014048450073722608
+              ],
+              [
+                0.01405118198238613,
+                0.010139962469052254,
+                0.0032879427809566625
+              ]
+            ]
+          ]
+        },
+        {
+          "items_1_based": [
+            5,
+            6
+          ],
+          "probability_by_class": [
+            [
+              [
+                0.00032550981063132127,
+                0.0027418621939994323,
+                0.01037747220344287
+              ],
+              [
+                0.0019722304298259753,
+                0.06736766130491408,
+                0.12661678706617394
+              ],
+              [
+                0.005369274934822466,
+                0.09107586840987533,
+                0.6941533336463145
+              ]
+            ],
+            [
+              [
+                0.2285235974309008,
+                0.15800702215124166,
+                0.049089220847965624
+              ],
+              [
+                0.11365496701287912,
+                0.3186735593192652,
+                0.04916427558758843
+              ],
+              [
+                0.02539862481939507,
+                0.03536402397844667,
+                0.022124708852317407
+              ]
+            ],
+            [
+              [
+                0.2285235974309008,
+                0.15800702215124166,
+                0.049089220847965624
+              ],
+              [
+                0.11365496701287912,
+                0.3186735593192652,
+                0.04916427558758843
+              ],
+              [
+                0.02539862481939507,
+                0.03536402397844667,
+                0.022124708852317407
+              ]
+            ],
+            [
+              [
+                0.00032550981063132127,
+                0.0027418621939994323,
+                0.01037747220344287
+              ],
+              [
+                0.0019722304298259753,
+                0.06736766130491408,
+                0.12661678706617394
+              ],
+              [
+                0.005369274934822466,
+                0.09107586840987533,
+                0.6941533336463145
+              ]
+            ]
+          ]
+        }
+      ],
+      "actual_component_marginals": [
+        [
+          [
+            0.11528938159453633,
+            0.5064363436118997,
+            0.37827427479356396
+          ],
+          [
+            0.07959606280997793,
+            0.475433521640831,
+            0.44497041554919103
+          ],
+          [
+            0.04275016070126987,
+            0.34765761734142775,
+            0.6095922219573024
+          ],
+          [
+            0.026432402450026468,
+            0.3049851701081615,
+            0.6685824274418121
+          ],
+          [
+            0.013444844208073625,
+            0.195956678800914,
+            0.7905984769910123
+          ],
+          [
+            0.007667015175279763,
+            0.16118539190878883,
+            0.8311475929159313
+          ]
+        ],
+        [
+          [
+            0.11528938159453633,
+            0.5064363436118997,
+            0.37827427479356396
+          ],
+          [
+            0.07959606280997793,
+            0.475433521640831,
+            0.44497041554919103
+          ],
+          [
+            0.6618810154536678,
+            0.3106398973139372,
+            0.027479087232395047
+          ],
+          [
+            0.6023601676888773,
+            0.3533324432335231,
+            0.044307389077599554
+          ],
+          [
+            0.4356198404301081,
+            0.48149280191973276,
+            0.08288735765015914
+          ],
+          [
+            0.367577189263175,
+            0.5120446054489535,
+            0.12037820528787146
+          ]
+        ],
+        [
+          [
+            0.825445590242171,
+            0.16640516299866548,
+            0.008149246759163642
+          ],
+          [
+            0.7849282114179648,
+            0.20098360581616395,
+            0.014088182765871425
+          ],
+          [
+            0.04275016070126987,
+            0.34765761734142775,
+            0.6095922219573024
+          ],
+          [
+            0.026432402450026468,
+            0.3049851701081615,
+            0.6685824274418121
+          ],
+          [
+            0.4356198404301081,
+            0.48149280191973276,
+            0.08288735765015914
+          ],
+          [
+            0.367577189263175,
+            0.5120446054489535,
+            0.12037820528787146
+          ]
+        ],
+        [
+          [
+            0.825445590242171,
+            0.16640516299866548,
+            0.008149246759163642
+          ],
+          [
+            0.7849282114179648,
+            0.20098360581616395,
+            0.014088182765871425
+          ],
+          [
+            0.6618810154536678,
+            0.3106398973139372,
+            0.027479087232395047
+          ],
+          [
+            0.6023601676888773,
+            0.3533324432335231,
+            0.044307389077599554
+          ],
+          [
+            0.013444844208073625,
+            0.195956678800914,
+            0.7905984769910123
+          ],
+          [
+            0.007667015175279763,
+            0.16118539190878883,
+            0.8311475929159313
+          ]
+        ]
+      ],
+      "scenario_index": 10,
+      "seed_data_base": 900000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 4
+    },
+    {
+      "id": "C11",
+      "role": "continuous_latent_trait_negative_control",
+      "J": 12,
+      "N": 1200,
+      "categories": 2,
+      "fitted_K": 3,
+      "latent_trait": "standard_normal",
+      "intercepts": "linspace(-.8,.8,J)+.031*(arange(1,J+1)/J)^2",
+      "loadings": [
+        0.7,
+        0.7545454545454545,
+        0.8090909090909091,
+        0.8636363636363636,
+        0.9181818181818182,
+        0.9727272727272727,
+        1.0272727272727273,
+        1.0818181818181818,
+        1.1363636363636365,
+        1.190909090909091,
+        1.2454545454545456,
+        1.3
+      ],
+      "family": "LCA",
+      "nested_inference": false,
+      "replications": 500,
+      "item_intercepts": [
+        -0.7997847222222223,
+        -0.6536843434343435,
+        -0.507153409090909,
+        -0.3601919191919192,
+        -0.2127998737373737,
+        -0.06497727272727263,
+        0.08327588383838386,
+        0.23195959595959603,
+        0.38107386363636375,
+        0.5306186868686871,
+        0.6805940656565659,
+        0.8310000000000001
+      ],
+      "K": 3,
+      "category_scores": [
+        0,
+        1
+      ],
+      "category_intercepts": [
+        0,
+        0
+      ],
+      "scenario_index": 11,
+      "seed_data_base": 920000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3
+    },
+    {
+      "id": "C12",
+      "role": "continuous_latent_trait_negative_control",
+      "J": 9,
+      "N": 800,
+      "categories": 3,
+      "fitted_K": 3,
+      "latent_trait": "standard_normal",
+      "intercepts": "linspace(-.8,.8,J)+.031*(arange(1,J+1)/J)^2",
+      "loadings": [
+        0.7,
+        0.7749999999999999,
+        0.85,
+        0.925,
+        1.0,
+        1.075,
+        1.15,
+        1.225,
+        1.3
+      ],
+      "family": "LCA",
+      "nested_inference": false,
+      "replications": 500,
+      "item_intercepts": [
+        -0.7996172839506174,
+        -0.5984691358024692,
+        -0.39655555555555555,
+        -0.1938765432098765,
+        0.009567901234567902,
+        0.21377777777777773,
+        0.41875308641975323,
+        0.624493827160494,
+        0.8310000000000001
+      ],
+      "K": 3,
+      "category_scores": [
+        -1,
+        0,
+        1
+      ],
+      "category_intercepts": [
+        -0.25,
+        0.5,
+        -0.25
+      ],
+      "scenario_index": 12,
+      "seed_data_base": 940000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3
+    },
+    {
+      "id": "G01",
+      "role": "correct_specification_benchmark",
+      "K": 2,
+      "J": 6,
+      "N": 400,
+      "pi": [
+        0.5,
+        0.5
+      ],
+      "shape": "severity",
+      "minimum_mahalanobis_separation_per_sqrt_J": 0.4,
+      "means": [
+        [
+          -0.2,
+          -0.2,
+          -0.2,
+          -0.2,
+          -0.2,
+          -0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "fitted_model": "EII",
+      "family": "LPA",
+      "nested_inference": true,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        2
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": 1,
+      "scenario_index": 13,
+      "seed_data_base": 960000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 2
+    },
+    {
+      "id": "G02",
+      "role": "correct_specification_benchmark",
+      "K": 2,
+      "J": 12,
+      "N": 1200,
+      "pi": [
+        0.1,
+        0.9
+      ],
+      "shape": "severity",
+      "minimum_mahalanobis_separation_per_sqrt_J": 0.8,
+      "means": [
+        [
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.4,
+          -0.4
+        ],
+        [
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "fitted_model": "EII",
+      "family": "LPA",
+      "nested_inference": true,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        2
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": 1,
+      "scenario_index": 14,
+      "seed_data_base": 980000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 2
+    },
+    {
+      "id": "G03",
+      "role": "correct_specification_benchmark",
+      "K": 3,
+      "J": 9,
+      "N": 800,
+      "pi": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "pattern",
+      "minimum_mahalanobis_separation_per_sqrt_J": 0.8,
+      "means": [
+        [
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          0.40987803063838407,
+          0.40987803063838407,
+          0.40987803063838407
+        ],
+        [
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          0.40987803063838407,
+          0.40987803063838407,
+          0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407
+        ],
+        [
+          0.40987803063838407,
+          0.40987803063838407,
+          0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ]
+      ],
+      "fitted_model": "EEE",
+      "family": "LPA",
+      "nested_inference": true,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        3
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": 1,
+      "scenario_index": 15,
+      "seed_data_base": 1000000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3
+    },
+    {
+      "id": "G04",
+      "role": "correct_specification_benchmark",
+      "K": 3,
+      "J": 6,
+      "N": 400,
+      "pi": [
+        0.08,
+        0.46,
+        0.46
+      ],
+      "shape": "severity",
+      "minimum_mahalanobis_separation_per_sqrt_J": 0.4,
+      "means": [
+        [
+          -0.39999999999999997,
+          -0.39999999999999997,
+          -0.39999999999999997,
+          -0.39999999999999997,
+          -0.39999999999999997,
+          -0.39999999999999997
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.39999999999999997,
+          0.39999999999999997,
+          0.39999999999999997,
+          0.39999999999999997,
+          0.39999999999999997,
+          0.39999999999999997
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "fitted_model": "EII",
+      "family": "LPA",
+      "nested_inference": false,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        3
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": 1,
+      "scenario_index": 16,
+      "seed_data_base": 1020000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3
+    },
+    {
+      "id": "G05",
+      "role": "correct_specification_benchmark",
+      "K": 4,
+      "J": 12,
+      "N": 1200,
+      "pi": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "shape": "pattern",
+      "minimum_mahalanobis_separation_per_sqrt_J": 0.4,
+      "means": [
+        [
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178
+        ],
+        [
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178
+        ],
+        [
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178
+        ],
+        [
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          -0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178,
+          0.2449489742783178
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "fitted_model": "EII",
+      "family": "LPA",
+      "nested_inference": false,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        4
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": -1,
+      "scenario_index": 17,
+      "seed_data_base": 1040000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 4
+    },
+    {
+      "id": "G06",
+      "role": "correct_specification_benchmark",
+      "K": 4,
+      "J": 9,
+      "N": 800,
+      "pi": [
+        0.08,
+        0.3066666666666667,
+        0.3066666666666667,
+        0.3066666666666667
+      ],
+      "shape": "pattern",
+      "minimum_mahalanobis_separation_per_sqrt_J": 0.8,
+      "means": [
+        [
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863
+        ],
+        [
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863
+        ],
+        [
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863
+        ],
+        [
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ]
+      ],
+      "fitted_model": "EEE",
+      "family": "LPA",
+      "nested_inference": false,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        4
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": -1,
+      "scenario_index": 18,
+      "seed_data_base": 1060000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 4
+    },
+    {
+      "id": "G07",
+      "role": "correct_specification_benchmark",
+      "K": 3,
+      "J": 12,
+      "N": 1200,
+      "pi": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "severity",
+      "minimum_mahalanobis_separation_per_sqrt_J": 1.2,
+      "means": [
+        [
+          -1.1999999999999997,
+          -1.1999999999999997,
+          -1.1999999999999997,
+          -1.1999999999999997,
+          -1.1999999999999997,
+          -1.1999999999999997,
+          -1.1999999999999997,
+          -1.1999999999999997,
+          -1.1999999999999997,
+          -1.1999999999999997,
+          -1.1999999999999997,
+          -1.1999999999999997
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.1999999999999997,
+          1.1999999999999997,
+          1.1999999999999997,
+          1.1999999999999997,
+          1.1999999999999997,
+          1.1999999999999997,
+          1.1999999999999997,
+          1.1999999999999997,
+          1.1999999999999997,
+          1.1999999999999997,
+          1.1999999999999997,
+          1.1999999999999997
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "fitted_model": "EII",
+      "family": "LPA",
+      "nested_inference": false,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        3
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": 1,
+      "scenario_index": 19,
+      "seed_data_base": 1080000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3
+    },
+    {
+      "id": "G08",
+      "role": "correct_specification_benchmark",
+      "K": 4,
+      "J": 6,
+      "N": 400,
+      "pi": [
+        0.08,
+        0.3066666666666667,
+        0.3066666666666667,
+        0.3066666666666667
+      ],
+      "shape": "pattern",
+      "minimum_mahalanobis_separation_per_sqrt_J": 1.2,
+      "means": [
+        [
+          0.7348469228349533,
+          0.7348469228349533,
+          0.7348469228349533,
+          0.7348469228349533,
+          0.7348469228349533,
+          0.7348469228349533
+        ],
+        [
+          0.7348469228349533,
+          0.7348469228349533,
+          -0.7348469228349533,
+          -0.7348469228349533,
+          -0.7348469228349533,
+          -0.7348469228349533
+        ],
+        [
+          -0.7348469228349533,
+          -0.7348469228349533,
+          0.7348469228349533,
+          0.7348469228349533,
+          -0.7348469228349533,
+          -0.7348469228349533
+        ],
+        [
+          -0.7348469228349533,
+          -0.7348469228349533,
+          -0.7348469228349533,
+          -0.7348469228349533,
+          0.7348469228349533,
+          0.7348469228349533
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "fitted_model": "EII",
+      "family": "LPA",
+      "nested_inference": true,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        4
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": -1,
+      "scenario_index": 20,
+      "seed_data_base": 1100000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 4
+    },
+    {
+      "id": "G09",
+      "role": "misspecification_only",
+      "K": 3,
+      "J": 9,
+      "N": 800,
+      "pi": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "pattern",
+      "minimum_mahalanobis_separation_per_sqrt_J": 0.8,
+      "means": [
+        [
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          0.40987803063838407,
+          0.40987803063838407,
+          0.40987803063838407
+        ],
+        [
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          0.40987803063838407,
+          0.40987803063838407,
+          0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407
+        ],
+        [
+          0.40987803063838407,
+          0.40987803063838407,
+          0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407,
+          -0.40987803063838407
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ]
+      ],
+      "fitted_model": "Gaussian_EEE_fixed_K3",
+      "family": "LPA",
+      "nested_inference": false,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        3
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": 1,
+      "base": "G03",
+      "DGP": "X=mu_C + L z; z_j independent t5*sqrt(3/5), L L^T=common_covariance",
+      "design_revision": "Preserve base covariance by Cholesky transformation; replaces earlier independent-I-error proposal.",
+      "scenario_index": 21,
+      "seed_data_base": 1120000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3
+    },
+    {
+      "id": "G10",
+      "role": "misspecification_only",
+      "K": 4,
+      "J": 9,
+      "N": 800,
+      "pi": [
+        0.08,
+        0.3066666666666667,
+        0.3066666666666667,
+        0.3066666666666667
+      ],
+      "shape": "pattern",
+      "minimum_mahalanobis_separation_per_sqrt_J": 0.8,
+      "means": [
+        [
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863
+        ],
+        [
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863
+        ],
+        [
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863
+        ],
+        [
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          -0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863,
+          0.5974947698515863
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ]
+      ],
+      "fitted_model": "Gaussian_EII_fixed_K4",
+      "family": "LPA",
+      "nested_inference": false,
+      "replications": 500,
+      "target_classes_1_based": [
+        1,
+        4
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": -1,
+      "base": "G06",
+      "DGP": "Gaussian_with_base_common_correlated_covariance",
+      "scenario_index": 22,
+      "seed_data_base": 1140000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 4
+    },
+    {
+      "id": "G11",
+      "role": "continuous_latent_factor_negative_control",
+      "J": 12,
+      "N": 1200,
+      "DGP": "X_j=lambda_j*Z+sqrt(1-lambda_j^2)*epsilon_j; all latent variables independent N(0,1)",
+      "loadings": [
+        0.5,
+        0.5272727272727272,
+        0.5545454545454546,
+        0.5818181818181818,
+        0.6090909090909091,
+        0.6363636363636364,
+        0.6636363636363637,
+        0.6909090909090909,
+        0.7181818181818183,
+        0.7454545454545455,
+        0.7727272727272727,
+        0.8
+      ],
+      "fitted_model": "Gaussian_EII_fixed_K3",
+      "family": "LPA",
+      "nested_inference": false,
+      "replications": 500,
+      "K": 3,
+      "scenario_index": 23,
+      "seed_data_base": 1160000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3
+    },
+    {
+      "id": "G12",
+      "role": "continuous_latent_factor_negative_control",
+      "J": 9,
+      "N": 800,
+      "DGP": "same Gaussian one-factor DGP as G11",
+      "loadings": [
+        0.5,
+        0.5375,
+        0.575,
+        0.6125,
+        0.65,
+        0.6875,
+        0.7250000000000001,
+        0.7625000000000001,
+        0.8
+      ],
+      "fitted_model": "Gaussian_EII_fixed_K4",
+      "family": "LPA",
+      "nested_inference": false,
+      "replications": 500,
+      "K": 4,
+      "scenario_index": 24,
+      "seed_data_base": 1180000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 4
+    }
+  ],
+  "pilot_design": [
+    {
+      "id": "PG01",
+      "role": "development_only",
+      "K": 2,
+      "J": 6,
+      "N": 250,
+      "pi": [
+        0.5,
+        0.5
+      ],
+      "shape": "severity",
+      "minimum_mahalanobis_separation_per_sqrt_J": 0.34,
+      "means": [
+        [
+          -0.17,
+          -0.17,
+          -0.17,
+          -0.17,
+          -0.17,
+          -0.17
+        ],
+        [
+          0.17,
+          0.17,
+          0.17,
+          0.17,
+          0.17,
+          0.17
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "fitted_model": "EII",
+      "family": "LPA",
+      "nested_inference": false,
+      "replications": 25,
+      "target_classes_1_based": [
+        1,
+        2
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": 1,
+      "scenario_index": 13,
+      "seed_data_base": 120000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 2,
+      "base_template_signal": 0.4
+    },
+    {
+      "id": "PG02",
+      "role": "development_only",
+      "K": 2,
+      "J": 12,
+      "N": 600,
+      "pi": [
+        0.1,
+        0.9
+      ],
+      "shape": "severity",
+      "minimum_mahalanobis_separation_per_sqrt_J": 0.68,
+      "means": [
+        [
+          -0.34,
+          -0.34,
+          -0.34,
+          -0.34,
+          -0.34,
+          -0.34,
+          -0.34,
+          -0.34,
+          -0.34,
+          -0.34,
+          -0.34,
+          -0.34
+        ],
+        [
+          0.34,
+          0.34,
+          0.34,
+          0.34,
+          0.34,
+          0.34,
+          0.34,
+          0.34,
+          0.34,
+          0.34,
+          0.34,
+          0.34
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "fitted_model": "EII",
+      "family": "LPA",
+      "nested_inference": false,
+      "replications": 25,
+      "target_classes_1_based": [
+        1,
+        2
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": 1,
+      "scenario_index": 14,
+      "seed_data_base": 140000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 2,
+      "base_template_signal": 0.8
+    },
+    {
+      "id": "PG03",
+      "role": "development_only",
+      "K": 3,
+      "J": 9,
+      "N": 600,
+      "pi": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "pattern",
+      "minimum_mahalanobis_separation_per_sqrt_J": 0.68,
+      "means": [
+        [
+          -0.34839632604262644,
+          -0.34839632604262644,
+          -0.34839632604262644,
+          -0.34839632604262644,
+          -0.34839632604262644,
+          -0.34839632604262644,
+          0.34839632604262644,
+          0.34839632604262644,
+          0.34839632604262644
+        ],
+        [
+          -0.34839632604262644,
+          -0.34839632604262644,
+          -0.34839632604262644,
+          0.34839632604262644,
+          0.34839632604262644,
+          0.34839632604262644,
+          -0.34839632604262644,
+          -0.34839632604262644,
+          -0.34839632604262644
+        ],
+        [
+          0.34839632604262644,
+          0.34839632604262644,
+          0.34839632604262644,
+          -0.34839632604262644,
+          -0.34839632604262644,
+          -0.34839632604262644,
+          -0.34839632604262644,
+          -0.34839632604262644,
+          -0.34839632604262644
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ]
+      ],
+      "fitted_model": "EEE",
+      "family": "LPA",
+      "nested_inference": false,
+      "replications": 25,
+      "target_classes_1_based": [
+        1,
+        3
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": 1,
+      "scenario_index": 15,
+      "seed_data_base": 160000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3,
+      "base_template_signal": 0.8
+    },
+    {
+      "id": "PG04",
+      "role": "development_only",
+      "K": 3,
+      "J": 6,
+      "N": 250,
+      "pi": [
+        0.08,
+        0.46,
+        0.46
+      ],
+      "shape": "severity",
+      "minimum_mahalanobis_separation_per_sqrt_J": 0.34,
+      "means": [
+        [
+          -0.33999999999999997,
+          -0.33999999999999997,
+          -0.33999999999999997,
+          -0.33999999999999997,
+          -0.33999999999999997,
+          -0.33999999999999997
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.33999999999999997,
+          0.33999999999999997,
+          0.33999999999999997,
+          0.33999999999999997,
+          0.33999999999999997,
+          0.33999999999999997
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "fitted_model": "EII",
+      "family": "LPA",
+      "nested_inference": false,
+      "replications": 25,
+      "target_classes_1_based": [
+        1,
+        3
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": 1,
+      "scenario_index": 16,
+      "seed_data_base": 180000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3,
+      "base_template_signal": 0.4
+    },
+    {
+      "id": "PG06",
+      "role": "development_only",
+      "K": 4,
+      "J": 9,
+      "N": 600,
+      "pi": [
+        0.08,
+        0.3066666666666667,
+        0.3066666666666667,
+        0.3066666666666667
+      ],
+      "shape": "pattern",
+      "minimum_mahalanobis_separation_per_sqrt_J": 0.68,
+      "means": [
+        [
+          0.5078705543738484,
+          0.5078705543738484,
+          0.5078705543738484,
+          0.5078705543738484,
+          0.5078705543738484,
+          0.5078705543738484,
+          0.5078705543738484,
+          0.5078705543738484,
+          0.5078705543738484
+        ],
+        [
+          0.5078705543738484,
+          0.5078705543738484,
+          0.5078705543738484,
+          -0.5078705543738484,
+          -0.5078705543738484,
+          -0.5078705543738484,
+          -0.5078705543738484,
+          -0.5078705543738484,
+          -0.5078705543738484
+        ],
+        [
+          -0.5078705543738484,
+          -0.5078705543738484,
+          -0.5078705543738484,
+          0.5078705543738484,
+          0.5078705543738484,
+          0.5078705543738484,
+          -0.5078705543738484,
+          -0.5078705543738484,
+          -0.5078705543738484
+        ],
+        [
+          -0.5078705543738484,
+          -0.5078705543738484,
+          -0.5078705543738484,
+          -0.5078705543738484,
+          -0.5078705543738484,
+          -0.5078705543738484,
+          0.5078705543738484,
+          0.5078705543738484,
+          0.5078705543738484
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ]
+      ],
+      "fitted_model": "EEE",
+      "family": "LPA",
+      "nested_inference": false,
+      "replications": 25,
+      "target_classes_1_based": [
+        1,
+        4
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": -1,
+      "scenario_index": 18,
+      "seed_data_base": 200000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 4,
+      "base_template_signal": 0.8
+    },
+    {
+      "id": "PG08",
+      "role": "development_only",
+      "K": 4,
+      "J": 6,
+      "N": 250,
+      "pi": [
+        0.08,
+        0.3066666666666667,
+        0.3066666666666667,
+        0.3066666666666667
+      ],
+      "shape": "pattern",
+      "minimum_mahalanobis_separation_per_sqrt_J": 1.02,
+      "means": [
+        [
+          0.6246198844097103,
+          0.6246198844097103,
+          0.6246198844097103,
+          0.6246198844097103,
+          0.6246198844097103,
+          0.6246198844097103
+        ],
+        [
+          0.6246198844097103,
+          0.6246198844097103,
+          -0.6246198844097103,
+          -0.6246198844097103,
+          -0.6246198844097103,
+          -0.6246198844097103
+        ],
+        [
+          -0.6246198844097103,
+          -0.6246198844097103,
+          0.6246198844097103,
+          0.6246198844097103,
+          -0.6246198844097103,
+          -0.6246198844097103
+        ],
+        [
+          -0.6246198844097103,
+          -0.6246198844097103,
+          -0.6246198844097103,
+          -0.6246198844097103,
+          0.6246198844097103,
+          0.6246198844097103
+        ]
+      ],
+      "common_covariance": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "fitted_model": "EII",
+      "family": "LPA",
+      "nested_inference": false,
+      "replications": 25,
+      "target_classes_1_based": [
+        1,
+        4
+      ],
+      "target_item_1_based": 1,
+      "contrast_orientation": -1,
+      "scenario_index": 20,
+      "seed_data_base": 220000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 4,
+      "base_template_signal": 1.2
+    },
+    {
+      "id": "PC01",
+      "role": "development_only",
+      "K": 2,
+      "J": 6,
+      "categories": 2,
+      "N": 250,
+      "pi": [
+        0.5,
+        0.5
+      ],
+      "shape": "severity",
+      "amplitude": 0.5525,
+      "item_intercept": [
+        -0.799138888888889,
+        -0.4765555555555556,
+        -0.15225000000000002,
+        0.1737777777777777,
+        0.5015277777777778,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.7943974373191617,
+            0.2056025626808383
+          ],
+          [
+            0.7367327546134084,
+            0.26326724538659163
+          ],
+          [
+            0.6692400656690052,
+            0.3307599343309949
+          ],
+          [
+            0.5935648815423231,
+            0.40643511845767694
+          ],
+          [
+            0.5127402972228803,
+            0.48725970277711966
+          ],
+          [
+            0.43082155934282307,
+            0.5691784406571769
+          ]
+        ],
+        [
+          [
+            0.5613490447409253,
+            0.4386509552590747
+          ],
+          [
+            0.48102300892132743,
+            0.5189769910786726
+          ],
+          [
+            0.40125227618331205,
+            0.598747723816688
+          ],
+          [
+            0.32601207433767987,
+            0.6739879256623201
+          ],
+          [
+            0.25845240732370633,
+            0.7415475926762937
+          ],
+          [
+            0.20044747260802742,
+            0.7995525273919726
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_fixed_K",
+      "family": "LCA",
+      "nested_inference": false,
+      "replications": 25,
+      "target_classes_1_based": [
+        1,
+        2
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 1,
+      "contrast_orientation": 1,
+      "scenario_index": 1,
+      "seed_data_base": 240000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 2
+    },
+    {
+      "id": "PC02",
+      "role": "development_only",
+      "K": 2,
+      "J": 12,
+      "categories": 3,
+      "N": 600,
+      "pi": [
+        0.1,
+        0.9
+      ],
+      "shape": "severity",
+      "amplitude": 1.0625,
+      "item_intercept": [
+        -0.7997847222222223,
+        -0.6536843434343435,
+        -0.507153409090909,
+        -0.3601919191919192,
+        -0.2127998737373737,
+        -0.06497727272727263,
+        0.08327588383838386,
+        0.23195959595959603,
+        0.38107386363636375,
+        0.5306186868686871,
+        0.6805940656565659,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.7391363469826072,
+            0.24303310866602035,
+            0.017830544351372296
+          ],
+          [
+            0.7077929431072455,
+            0.26933804250495547,
+            0.022869014387799064
+          ],
+          [
+            0.6739011565449524,
+            0.2969102899267515,
+            0.0291885535282961
+          ],
+          [
+            0.6375741948880305,
+            0.3253751210043531,
+            0.037050684107616534
+          ],
+          [
+            0.5990130003599878,
+            0.3542431095540942,
+            0.04674389008591809
+          ],
+          [
+            0.5585134758778465,
+            0.3829105741997057,
+            0.05857594992244782
+          ],
+          [
+            0.5164682412297155,
+            0.4106698808274573,
+            0.07286187794282716
+          ],
+          [
+            0.47336130550504424,
+            0.436731483618044,
+            0.0899072108769118
+          ],
+          [
+            0.42975457694466374,
+            0.4602584401321229,
+            0.10998698292321321
+          ],
+          [
+            0.3862660256506711,
+            0.4804124494255394,
+            0.13332152492378943
+          ],
+          [
+            0.34354048303099327,
+            0.49640842476084324,
+            0.16005109220816346
+          ],
+          [
+            0.30221531696406617,
+            0.5075725891076314,
+            0.1902120939283025
+          ]
+        ],
+        [
+          [
+            0.18367992626974752,
+            0.505682999368332,
+            0.31063707436192045
+          ],
+          [
+            0.1550078630230489,
+            0.49387947089658374,
+            0.3511126660803674
+          ],
+          [
+            0.12944263430014433,
+            0.47750966259997685,
+            0.3930477030998789
+          ],
+          [
+            0.10698702072871805,
+            0.4571518476674152,
+            0.43586113160386686
+          ],
+          [
+            0.08754871071466885,
+            0.4335015876493941,
+            0.47894970163593703
+          ],
+          [
+            0.07095770710620378,
+            0.40732310988601583,
+            0.5217191830077804
+          ],
+          [
+            0.056986599242597684,
+            0.3794003663201296,
+            0.5636130344372728
+          ],
+          [
+            0.0453713194843647,
+            0.35049266253030087,
+            0.6041360179853345
+          ],
+          [
+            0.03583039619109269,
+            0.32129845336014423,
+            0.642871150448763
+          ],
+          [
+            0.02808131037056774,
+            0.2924293007317237,
+            0.6794893888977086
+          ],
+          [
+            0.021853212677843237,
+            0.2643944216744606,
+            0.7137523656476962
+          ],
+          [
+            0.016895840215317974,
+            0.237594977910762,
+            0.7455091818739201
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_fixed_K",
+      "family": "LCA",
+      "nested_inference": false,
+      "replications": 25,
+      "target_classes_1_based": [
+        1,
+        2
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 2,
+      "contrast_orientation": 1,
+      "scenario_index": 2,
+      "seed_data_base": 260000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 2
+    },
+    {
+      "id": "PC03",
+      "role": "development_only",
+      "K": 3,
+      "J": 9,
+      "categories": 2,
+      "N": 600,
+      "pi": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "shape": "pattern",
+      "amplitude": 1.0625,
+      "item_intercept": [
+        -0.7996172839506174,
+        -0.5984691358024692,
+        -0.39655555555555555,
+        -0.1938765432098765,
+        0.009567901234567902,
+        0.21377777777777773,
+        0.41875308641975323,
+        0.624493827160494,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.8655435439079975,
+            0.13445645609200246
+          ],
+          [
+            0.8403680551132012,
+            0.15963194488679874
+          ],
+          [
+            0.8113881819683004,
+            0.18861181803169957
+          ],
+          [
+            0.778401719273778,
+            0.22159828072622198
+          ],
+          [
+            0.741337545007714,
+            0.258662454992286
+          ],
+          [
+            0.7002990307492003,
+            0.2997009692507997
+          ],
+          [
+            0.18523822259674516,
+            0.8147617774032548
+          ],
+          [
+            0.15617159031866856,
+            0.8438284096813314
+          ],
+          [
+            0.130845916480125,
+            0.869154083519875
+          ]
+        ],
+        [
+          [
+            0.8655435439079975,
+            0.13445645609200246
+          ],
+          [
+            0.8403680551132012,
+            0.15963194488679874
+          ],
+          [
+            0.8113881819683004,
+            0.18861181803169957
+          ],
+          [
+            0.2955408127159276,
+            0.7044591872840724
+          ],
+          [
+            0.2550100254877664,
+            0.7449899745122336
+          ],
+          [
+            0.21818449425114927,
+            0.7818155057488507
+          ],
+          [
+            0.6555999637076697,
+            0.34440003629233035
+          ],
+          [
+            0.6077838392335085,
+            0.39221616076649146
+          ],
+          [
+            0.5576179067768465,
+            0.4423820932231534
+          ]
+        ],
+        [
+          [
+            0.43465520524513357,
+            0.5653447947548664
+          ],
+          [
+            0.3860300275333236,
+            0.6139699724666764
+          ],
+          [
+            0.3394055414734809,
+            0.6605944585265191
+          ],
+          [
+            0.778401719273778,
+            0.22159828072622198
+          ],
+          [
+            0.741337545007714,
+            0.258662454992286
+          ],
+          [
+            0.7002990307492003,
+            0.2997009692507997
+          ],
+          [
+            0.6555999637076697,
+            0.34440003629233035
+          ],
+          [
+            0.6077838392335085,
+            0.39221616076649146
+          ],
+          [
+            0.5576179067768465,
+            0.4423820932231534
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_fixed_K",
+      "family": "LCA",
+      "nested_inference": false,
+      "replications": 25,
+      "target_classes_1_based": [
+        1,
+        3
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 1,
+      "contrast_orientation": 1,
+      "scenario_index": 3,
+      "seed_data_base": 280000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3
+    },
+    {
+      "id": "PC04",
+      "role": "development_only",
+      "K": 3,
+      "J": 6,
+      "categories": 3,
+      "N": 250,
+      "pi": [
+        0.08,
+        0.46,
+        0.46
+      ],
+      "shape": "severity",
+      "amplitude": 0.5525,
+      "item_intercept": [
+        -0.799138888888889,
+        -0.4765555555555556,
+        -0.15225000000000002,
+        0.1737777777777777,
+        0.5015277777777778,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589,
+          -1.224744871391589
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589,
+          1.224744871391589
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.6509623493047363,
+            0.3150216526497666,
+            0.034015998045496966
+          ],
+          [
+            0.5656831115669687,
+            0.37796702291923095,
+            0.056349865513800314
+          ],
+          [
+            0.47288881985111325,
+            0.4370024346011979,
+            0.09010874554768897
+          ],
+          [
+            0.3779187230328094,
+            0.4838550558113833,
+            0.13822622115580738
+          ],
+          [
+            0.28724401931294646,
+            0.5103967336142551,
+            0.20235924707279845
+          ],
+          [
+            0.20695931209505333,
+            0.5112458922335874,
+            0.28179479567135923
+          ]
+        ],
+        [
+          [
+            0.4641893211152649,
+            0.4419309286152255,
+            0.09387975026950975
+          ],
+          [
+            0.37036707422251836,
+            0.48684171551576416,
+            0.1427912102617175
+          ],
+          [
+            0.28125315503683557,
+            0.5113248852076671,
+            0.20742195975549738
+          ],
+          [
+            0.20265926188949637,
+            0.5104556885190986,
+            0.28688504959140493
+          ],
+          [
+            0.1384604328216814,
+            0.4840132967638608,
+            0.3775262704144579
+          ],
+          [
+            0.08985005940330885,
+            0.4366545042899182,
+            0.4734954363067729
+          ]
+        ],
+        [
+          [
+            0.27354248703021833,
+            0.5123405844962794,
+            0.2141169284735022
+          ],
+          [
+            0.19692092932213312,
+            0.5092394102298474,
+            0.2938396604480195
+          ],
+          [
+            0.13457177327359393,
+            0.48131369420672376,
+            0.38411453251968236
+          ],
+          [
+            0.08745748491026695,
+            0.43337443824191757,
+            0.47916807684781565
+          ],
+          [
+            0.05425937798812515,
+            0.37314801457328883,
+            0.572592607438586
+          ],
+          [
+            0.03230298798151439,
+            0.30884244945710854,
+            0.6588545625613771
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_fixed_K",
+      "family": "LCA",
+      "nested_inference": false,
+      "replications": 25,
+      "target_classes_1_based": [
+        1,
+        3
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 2,
+      "contrast_orientation": 1,
+      "scenario_index": 4,
+      "seed_data_base": 300000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 3
+    },
+    {
+      "id": "PC06",
+      "role": "development_only",
+      "K": 4,
+      "J": 9,
+      "categories": 3,
+      "N": 600,
+      "pi": [
+        0.08,
+        0.3066666666666667,
+        0.3066666666666667,
+        0.3066666666666667
+      ],
+      "shape": "pattern",
+      "amplitude": 1.0625,
+      "item_intercept": [
+        -0.7996172839506174,
+        -0.5984691358024692,
+        -0.39655555555555555,
+        -0.1938765432098765,
+        0.009567901234567902,
+        0.21377777777777773,
+        0.41875308641975323,
+        0.624493827160494,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.18364526868584216,
+            0.5056722465439416,
+            0.3106824847702162
+          ],
+          [
+            0.14499833866395676,
+            0.4882136654480588,
+            0.36678799588798444
+          ],
+          [
+            0.11225148387526271,
+            0.4625183308133834,
+            0.4252301853113539
+          ],
+          [
+            0.08526734581056006,
+            0.4302709051005296,
+            0.48446174908891027
+          ],
+          [
+            0.06361607702005803,
+            0.39344218143518345,
+            0.5429417415447586
+          ],
+          [
+            0.04667298047609976,
+            0.3540517888017629,
+            0.5992752307221374
+          ],
+          [
+            0.03371780239245856,
+            0.3139642246561617,
+            0.6523179729513798
+          ],
+          [
+            0.024019225220725592,
+            0.27474637179037587,
+            0.7012344029888985
+          ],
+          [
+            0.016895840215317974,
+            0.237594977910762,
+            0.7455091818739201
+          ]
+        ],
+        [
+          [
+            0.18364526868584216,
+            0.5056722465439416,
+            0.3106824847702162
+          ],
+          [
+            0.14499833866395676,
+            0.4882136654480588,
+            0.36678799588798444
+          ],
+          [
+            0.11225148387526271,
+            0.4625183308133834,
+            0.4252301853113539
+          ],
+          [
+            0.5939229081420105,
+            0.3579427235286053,
+            0.04813436832938423
+          ],
+          [
+            0.5375217975288646,
+            0.39704007253008333,
+            0.06543812994105204
+          ],
+          [
+            0.4786646442371654,
+            0.4336674575597056,
+            0.08766789820312887
+          ],
+          [
+            0.41874910183550157,
+            0.4656922576611966,
+            0.11555864050330185
+          ],
+          [
+            0.35937786856918225,
+            0.49096273107322375,
+            0.14965940035759392
+          ],
+          [
+            0.30221531696406617,
+            0.5075725891076314,
+            0.1902120939283025
+          ]
+        ],
+        [
+          [
+            0.739101854221337,
+            0.24306246176063503,
+            0.01783568401802789
+          ],
+          [
+            0.6953053009814708,
+            0.2796061190945907,
+            0.025088579923938464
+          ],
+          [
+            0.6467701181617314,
+            0.31828123272255054,
+            0.0349486491157181
+          ],
+          [
+            0.08526734581056006,
+            0.4302709051005296,
+            0.48446174908891027
+          ],
+          [
+            0.06361607702005803,
+            0.39344218143518345,
+            0.5429417415447586
+          ],
+          [
+            0.04667298047609976,
+            0.3540517888017629,
+            0.5992752307221374
+          ],
+          [
+            0.41874910183550157,
+            0.4656922576611966,
+            0.11555864050330185
+          ],
+          [
+            0.35937786856918225,
+            0.49096273107322375,
+            0.14965940035759392
+          ],
+          [
+            0.30221531696406617,
+            0.5075725891076314,
+            0.1902120939283025
+          ]
+        ],
+        [
+          [
+            0.739101854221337,
+            0.24306246176063503,
+            0.01783568401802789
+          ],
+          [
+            0.6953053009814708,
+            0.2796061190945907,
+            0.025088579923938464
+          ],
+          [
+            0.6467701181617314,
+            0.31828123272255054,
+            0.0349486491157181
+          ],
+          [
+            0.5939229081420105,
+            0.3579427235286053,
+            0.04813436832938423
+          ],
+          [
+            0.5375217975288646,
+            0.39704007253008333,
+            0.06543812994105204
+          ],
+          [
+            0.4786646442371654,
+            0.4336674575597056,
+            0.08766789820312887
+          ],
+          [
+            0.03371780239245856,
+            0.3139642246561617,
+            0.6523179729513798
+          ],
+          [
+            0.024019225220725592,
+            0.27474637179037587,
+            0.7012344029888985
+          ],
+          [
+            0.016895840215317974,
+            0.237594977910762,
+            0.7455091818739201
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_fixed_K",
+      "family": "LCA",
+      "nested_inference": false,
+      "replications": 25,
+      "target_classes_1_based": [
+        1,
+        4
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 2,
+      "contrast_orientation": -1,
+      "scenario_index": 6,
+      "seed_data_base": 320000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 4
+    },
+    {
+      "id": "PC08",
+      "role": "development_only",
+      "K": 4,
+      "J": 6,
+      "categories": 2,
+      "N": 250,
+      "pi": [
+        0.08,
+        0.3066666666666667,
+        0.3066666666666667,
+        0.3066666666666667
+      ],
+      "shape": "pattern",
+      "amplitude": 1.7,
+      "item_intercept": [
+        -0.799138888888889,
+        -0.4765555555555556,
+        -0.15225000000000002,
+        0.1737777777777777,
+        0.5015277777777778,
+        0.8310000000000001
+      ],
+      "skeleton": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "response_probabilities": [
+        [
+          [
+            0.288873570926799,
+            0.711126429073201
+          ],
+          [
+            0.22733086043326622,
+            0.7726691395667338
+          ],
+          [
+            0.17541147567215432,
+            0.8245885243278457
+          ],
+          [
+            0.1331052070024733,
+            0.8668947929975267
+          ],
+          [
+            0.09961337804157955,
+            0.9003866219584205
+          ],
+          [
+            0.07371333780739275,
+            0.9262866621926072
+          ]
+        ],
+        [
+          [
+            0.288873570926799,
+            0.711126429073201
+          ],
+          [
+            0.22733086043326622,
+            0.7726691395667338
+          ],
+          [
+            0.864391062390264,
+            0.135608937609736
+          ],
+          [
+            0.8214529076990366,
+            0.17854709230096344
+          ],
+          [
+            0.7682528888349412,
+            0.23174711116505878
+          ],
+          [
+            0.7045375762042413,
+            0.2954624237957587
+          ]
+        ],
+        [
+          [
+            0.9240814308371194,
+            0.0759185691628806
+          ],
+          [
+            0.8981243476541351,
+            0.10187565234586494
+          ],
+          [
+            0.17541147567215432,
+            0.8245885243278457
+          ],
+          [
+            0.1331052070024733,
+            0.8668947929975267
+          ],
+          [
+            0.7682528888349412,
+            0.23174711116505878
+          ],
+          [
+            0.7045375762042413,
+            0.2954624237957587
+          ]
+        ],
+        [
+          [
+            0.9240814308371194,
+            0.0759185691628806
+          ],
+          [
+            0.8981243476541351,
+            0.10187565234586494
+          ],
+          [
+            0.864391062390264,
+            0.135608937609736
+          ],
+          [
+            0.8214529076990366,
+            0.17854709230096344
+          ],
+          [
+            0.09961337804157955,
+            0.9003866219584205
+          ],
+          [
+            0.07371333780739275,
+            0.9262866621926072
+          ]
+        ]
+      ],
+      "fitted_model": "unrestricted_local_independence_LCA_fixed_K",
+      "family": "LCA",
+      "nested_inference": false,
+      "replications": 25,
+      "target_classes_1_based": [
+        1,
+        4
+      ],
+      "target_item_1_based": 1,
+      "target_category_0_based": 1,
+      "contrast_orientation": -1,
+      "scenario_index": 8,
+      "seed_data_base": 340000000,
+      "seed_formula": "data=data_base+replication*20000; fitting=data+1; bootstrap_resample=data+1000+2*b; bootstrap_fitting=data+1001+2*b; b=1..999",
+      "correct_K_for_fit": 4
+    }
+  ]
+}

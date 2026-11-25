@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-15 11:26 CST",
+  "plan_sha256": "04c46e7d6b74ed05325488d3cd884eb8378f3bc5112ce2c01d6b5a50c072992b",
+  "fit_seed": 20261115,
+  "simulation_seed": 20261116,
+  "R": "R version 4.5.1 (2025-06-13)",
+  "platform": "aarch64-apple-darwin20",
+  "packages": {
+    "mclust": "6.1.2",
+    "poLCA": "1.6.0.2",
+    "jsonlite": "2.0.0"
+  },
+  "code_sha256": {
+    "R/hadi_core.R": "8501e17ad56c8212bc4674f35668406e1fca40dbcbad3cccd7ad5eb1c3f90190",
+    "R/hadi_fit.R": "86f92d610780fd395bc5a5c6fad777acb7cc286ec0f1e16163a497c9514a43fb",
+    "R/hadi_generate.R": "c1629b235a3fcf5222a4267e0b0161f8a659aa2e160c8219af342aea96792224",
+    "R/hadi_pilot.R": "10ca1651cf1cb22d970a8f4607f4221c7008a2826782ced05a5f070d57f6627b",
+    "R/hadi_summarize.R": "f7efd56fc9ccff0e4ea5bd53aad535c9aeff03b20d94a9dc512e454c3c9a2b28",
+    "R/hadi_validate.R": "abedf5bccd0053bcb0a0a6ee69d446241750df5258696741fe93f3c812a3313e",
+    "05_run_illustrations.R": "8634c6d5f5def48751e700fe1c98a73a5de3786b6f2326e744728d2040503325"
+  },
+  "data_sha256": "186e6c85c8e9f23302d5ba1eba25966c1f7dd9ff64736bc2abca26c4eef1fbcb",
+  "test_mode": false
+}

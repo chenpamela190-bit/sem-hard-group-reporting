@@ -1,0 +1,7 @@
+Final narrow theoretical review, 23 October 2026
+
+Reviewed the complete protocol.md and technical_specification.md for contradictions and dangerous statistical errors. One blocking clarification remains:
+
+Fit admissibility must explicitly require convergence under the declared criterion before the iteration limit. The current statement that nonconvergence is recorded separately from numerical inadmissibility could permit a finite nonconverged candidate to be retained as an admissible maximum-likelihood fit. Such a candidate need not satisfy the weighted-summary/returned-parameter identity. Suggested correction: "Finite nonconverged candidates are recorded but are failed fits and are not eligible for selection; an admissible candidate must satisfy the declared convergence criterion before the iteration limit."
+
+No additional blocking error found in the externally anchored correspondence assumption, finite starts/B pilot selection, P3_plus interpretation, fixed-B missing-bootstrap percentile envelopes, nested interval decisions, Evaluation B scaling, or attempted-dataset error denominators. Candidate-bootstrap validity and the restricted scope of inference are disclosed appropriately. This review does not constitute empirical validation or certify journal acceptance.

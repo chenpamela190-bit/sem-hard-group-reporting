@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-13 18:09 CST",
+  "protocol": "v1.2",
+  "scope": "BASIC_AUDIT_ONLY_inference_withheld_by_pilot_rule",
+  "pilot_datasets_found": 300,
+  "pilot_datasets_expected": 300,
+  "starts_selected": 10,
+  "starts_counts": {
+    "pass_five_start_rule": 260,
+    "admissible_ten": 300,
+    "required": 285
+  },
+  "B_selected": null,
+  "B_counts": {
+    "ref_finite": 5,
+    "B199": 0,
+    "B499": 5
+  },
+  "B_required": 18,
+  "bootstrap_sets_complete": 20,
+  "bootstrap_sets_expected": 20,
+  "bootstrap_failure_rate": {
+    "five": 0.62622622623,
+    "ten": 0.62137137137
+  },
+  "normalized_cost_q95": {
+    "EEE": 8.4842249657e-06,
+    "EII": 1.6333333333e-05,
+    "LCA2": 2.05e-05,
+    "LCA3": 1.4888888889e-05
+  },
+  "projected_cpu_hours": {
+    "basic_only": 6.22,
+    "B199": 289.28,
+    "B499": 715.99,
+    "B999": 1427.18
+  },
+  "cpu_hour_cap": 120,
+  "pilot_cpu_hours_used": 0.966,
+  "lca_start": "probabilities",
+  "R": "R version 4.5.1 (2025-06-13)",
+  "packages": {
+    "mclust": "6.1.2",
+    "jsonlite": "2.0.0"
+  },
+  "platform": "aarch64-apple-darwin20",
+  "code_hashes": {
+    "hadi_core.R": "8501e17ad56c8212bc4674f35668406e1fca40dbcbad3cccd7ad5eb1c3f90190",
+    "hadi_fit.R": "86f92d610780fd395bc5a5c6fad777acb7cc286ec0f1e16163a497c9514a43fb",
+    "hadi_generate.R": "c1629b235a3fcf5222a4267e0b0161f8a659aa2e160c8219af342aea96792224",
+    "hadi_pilot.R": "10ca1651cf1cb22d970a8f4607f4221c7008a2826782ced05a5f070d57f6627b"
+  },
+  "design_hash": "815cfb9bad2ff4e0099179f32dd2c94ad31537a4ffd581463732f3bedaadcef3"
+}

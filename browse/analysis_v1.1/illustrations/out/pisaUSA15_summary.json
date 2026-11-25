@@ -1,0 +1,28 @@
+{
+  "dataset": "pisaUSA15",
+  "N": 5375,
+  "J": 3,
+  "K": 3,
+  "model": "EEI",
+  "loglik": -16316.40273049,
+  "admissible_starts": 10,
+  "nonconverged_starts": 0,
+  "best_loglik_reached_twice": true,
+  "entropy": 0.78123909,
+  "avepp": [0.89534512, 0.91132027, 0.88648856],
+  "Q": [
+    [0.89534512, 0.10465163, 3.251214e-06],
+    [0.03363184, 0.91132027, 0.05504789],
+    [6.97408877e-08, 0.11351137, 0.88648856]
+  ],
+  "hard_summaries_defined": true,
+  "max_prevalence_discrepancy": 0.02287939,
+  "policy_permits_hard": {
+    "P1": false,
+    "P2": true,
+    "P3": false,
+    "P4": true,
+    "P3_plus": false
+  },
+  "fixed_point_diff": 0.00002378
+}

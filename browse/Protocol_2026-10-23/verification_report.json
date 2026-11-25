@@ -1,0 +1,2347 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-10-23T11:06:09.728940+00:00",
+  "scope": "Deterministic specification/identity/synthetic-decision verification only; no new samples, no fitted validation models, no empirical error-rate validation.",
+  "input_sha256": {
+    "analysis_specification.json": "815cfb9bad2ff4e0099179f32dd2c94ad31537a4ffd581463732f3bedaadcef3",
+    "LPA_design_truth.json": "5370380e5dcdc466305e70ef81a430bd0bbfeeefb984d2b5167e6a478843b5a0",
+    "LCA_design_truth.json": "547619faf245f11161626268ed74b7a4f6f54bf6d55bff879aa9e6bb4d8a7b10"
+  },
+  "checks_passed": 448,
+  "checks_total": 448,
+  "checks": [
+    {
+      "name": "Budget:24 validation configurations,12per family",
+      "passed": true
+    },
+    {
+      "name": "Budget:24x500=12000 attempted validation datasets",
+      "passed": true
+    },
+    {
+      "name": "Budget:eight frozen nested configurations,4000 datasets",
+      "passed": true
+    },
+    {
+      "name": "Budget:12x25=300 pilot datasets",
+      "passed": true
+    },
+    {
+      "name": "Budget:20pilot bootstrap datasets and999 maximum",
+      "passed": true
+    },
+    {
+      "name": "Budget:resource caps and no automatic extension",
+      "passed": true
+    },
+    {
+      "name": "IDs:unique across pilot and validation",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C01: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C01: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C01: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C01: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C02: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C02: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C02: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C02: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C03: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C03: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C03: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C03: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C04: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C04: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C04: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C04: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C05: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C05: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C05: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C05: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C06: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C06: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C06: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C06: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C07: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C07: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C07: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C07: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C08: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C08: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C08: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C08: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C09: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C09: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C09: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C09: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C09: local-dependence marginal tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C09: dependent pair 1",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C09: dependent pair 2",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C09: dependent pair 3",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C10: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C10: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C10: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C10: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C10: local-dependence marginal tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C10: dependent pair 1",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C10: dependent pair 2",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C10: dependent pair 3",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C11: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C11: continuous-reference loadings",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C11: latent-trait category specification",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C12: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C12: continuous-reference loadings",
+      "passed": true
+    },
+    {
+      "name": "Parameters:C12: latent-trait category specification",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G01: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G01: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G01: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G01: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G01: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 0.4,
+        "declared": 0.4
+      }
+    },
+    {
+      "name": "Parameters:G02: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G02: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G02: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G02: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G02: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 0.8,
+        "declared": 0.8
+      }
+    },
+    {
+      "name": "Parameters:G03: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G03: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G03: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G03: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G03: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 0.8000000000000003,
+        "declared": 0.8
+      }
+    },
+    {
+      "name": "Parameters:G04: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G04: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G04: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G04: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G04: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 0.39999999999999997,
+        "declared": 0.4
+      }
+    },
+    {
+      "name": "Parameters:G05: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G05: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G05: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G05: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G05: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 0.4,
+        "declared": 0.4
+      }
+    },
+    {
+      "name": "Parameters:G06: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G06: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G06: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G06: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G06: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 0.8,
+        "declared": 0.8
+      }
+    },
+    {
+      "name": "Parameters:G07: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G07: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G07: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G07: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G07: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 1.1999999999999997,
+        "declared": 1.2
+      }
+    },
+    {
+      "name": "Parameters:G08: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G08: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G08: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G08: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G08: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 1.2,
+        "declared": 1.2
+      }
+    },
+    {
+      "name": "Parameters:G09: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G09: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G09: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G09: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G09: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 0.8000000000000003,
+        "declared": 0.8
+      }
+    },
+    {
+      "name": "Parameters:G10: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G10: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G10: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G10: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G10: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 0.8,
+        "declared": 0.8
+      }
+    },
+    {
+      "name": "Parameters:G11: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G11: continuous-reference loadings",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G12: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:G12: continuous-reference loadings",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG01: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG01: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG01: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG01: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG01: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 0.34,
+        "declared": 0.34
+      }
+    },
+    {
+      "name": "Parameters:PG02: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG02: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG02: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG02: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG02: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 0.68,
+        "declared": 0.68
+      }
+    },
+    {
+      "name": "Parameters:PG03: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG03: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG03: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG03: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG03: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 0.6800000000000002,
+        "declared": 0.68
+      }
+    },
+    {
+      "name": "Parameters:PG04: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG04: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG04: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG04: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG04: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 0.33999999999999997,
+        "declared": 0.34
+      }
+    },
+    {
+      "name": "Parameters:PG06: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG06: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG06: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG06: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG06: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 0.6800000000000002,
+        "declared": 0.68
+      }
+    },
+    {
+      "name": "Parameters:PG08: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG08: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG08: mean/covariance dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG08: positive-definite covariance",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PG08: actual Gaussian signal matches metadata",
+      "passed": true,
+      "detail": {
+        "actual": 1.0199999999999998,
+        "declared": 1.02
+      }
+    },
+    {
+      "name": "Parameters:PC01: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC01: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC01: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC01: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC02: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC02: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC02: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC02: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC03: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC03: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC03: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC03: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC04: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC04: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC04: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC04: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC06: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC06: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC06: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC06: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC08: integer dimensions",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC08: mixing probabilities",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC08: categorical probability tensor",
+      "passed": true
+    },
+    {
+      "name": "Parameters:PC08: categorical profile dimensions",
+      "passed": true
+    },
+    {
+      "name": "PG01:Gaussian pilot means=.85of template",
+      "passed": true
+    },
+    {
+      "name": "PG02:Gaussian pilot means=.85of template",
+      "passed": true
+    },
+    {
+      "name": "PG03:Gaussian pilot means=.85of template",
+      "passed": true
+    },
+    {
+      "name": "PG04:Gaussian pilot means=.85of template",
+      "passed": true
+    },
+    {
+      "name": "PG06:Gaussian pilot means=.85of template",
+      "passed": true
+    },
+    {
+      "name": "PG08:Gaussian pilot means=.85of template",
+      "passed": true
+    },
+    {
+      "name": "PC01:LCA pilot amplitude=.85of template",
+      "passed": true
+    },
+    {
+      "name": "PC02:LCA pilot amplitude=.85of template",
+      "passed": true
+    },
+    {
+      "name": "PC03:LCA pilot amplitude=.85of template",
+      "passed": true
+    },
+    {
+      "name": "PC04:LCA pilot amplitude=.85of template",
+      "passed": true
+    },
+    {
+      "name": "PC06:LCA pilot amplitude=.85of template",
+      "passed": true
+    },
+    {
+      "name": "PC08:LCA pilot amplitude=.85of template",
+      "passed": true
+    },
+    {
+      "name": "Seeds: bootstrap resample/fitting offsets are disjoint by parity",
+      "passed": true
+    },
+    {
+      "name": "Seeds: replication stride exceeds every reserved offset",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C01 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C01 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C02 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C02 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C03 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C03 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C04 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C04 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C05 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C05 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C06 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C06 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C07 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C07 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C08 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C08 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C09 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C09 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C10 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C10 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C11 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C11 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C12 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: C12 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G01 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G01 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G02 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G02 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G03 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G03 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G04 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G04 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G05 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G05 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G06 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G06 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G07 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G07 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G08 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G08 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G09 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G09 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G10 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G10 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G11 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G11 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G12 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: G12 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PG01 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PG01 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PG02 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PG02 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PG03 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PG03 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PG04 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PG04 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PG06 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PG06 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PG08 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PG08 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PC01 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PC01 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PC02 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PC02 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PC03 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PC03 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PC04 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PC04 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PC06 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PC06 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PC08 uses documented formula",
+      "passed": true
+    },
+    {
+      "name": "Seeds: PC08 valid R integer range",
+      "passed": true
+    },
+    {
+      "name": "Seeds: scenario/pilot bounding intervals are pairwise disjoint",
+      "passed": true,
+      "detail": {
+        "proof": "disjoint bounding intervals; replication stride > maximum offset; bootstrap parity disjoint; data/fitting offsets below bootstrap offsets",
+        "blocks": [
+          {
+            "id": "PG01",
+            "minimum": 120020000,
+            "maximum": 120502999,
+            "reserved_seed_count": 50000
+          },
+          {
+            "id": "PG02",
+            "minimum": 140020000,
+            "maximum": 140502999,
+            "reserved_seed_count": 50000
+          },
+          {
+            "id": "PG03",
+            "minimum": 160020000,
+            "maximum": 160502999,
+            "reserved_seed_count": 50000
+          },
+          {
+            "id": "PG04",
+            "minimum": 180020000,
+            "maximum": 180502999,
+            "reserved_seed_count": 50000
+          },
+          {
+            "id": "PG06",
+            "minimum": 200020000,
+            "maximum": 200502999,
+            "reserved_seed_count": 50000
+          },
+          {
+            "id": "PG08",
+            "minimum": 220020000,
+            "maximum": 220502999,
+            "reserved_seed_count": 50000
+          },
+          {
+            "id": "PC01",
+            "minimum": 240020000,
+            "maximum": 240502999,
+            "reserved_seed_count": 50000
+          },
+          {
+            "id": "PC02",
+            "minimum": 260020000,
+            "maximum": 260502999,
+            "reserved_seed_count": 50000
+          },
+          {
+            "id": "PC03",
+            "minimum": 280020000,
+            "maximum": 280502999,
+            "reserved_seed_count": 50000
+          },
+          {
+            "id": "PC04",
+            "minimum": 300020000,
+            "maximum": 300502999,
+            "reserved_seed_count": 50000
+          },
+          {
+            "id": "PC06",
+            "minimum": 320020000,
+            "maximum": 320502999,
+            "reserved_seed_count": 50000
+          },
+          {
+            "id": "PC08",
+            "minimum": 340020000,
+            "maximum": 340502999,
+            "reserved_seed_count": 50000
+          },
+          {
+            "id": "C01",
+            "minimum": 720020000,
+            "maximum": 730002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "C02",
+            "minimum": 740020000,
+            "maximum": 750002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "C03",
+            "minimum": 760020000,
+            "maximum": 770002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "C04",
+            "minimum": 780020000,
+            "maximum": 790002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "C05",
+            "minimum": 800020000,
+            "maximum": 810002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "C06",
+            "minimum": 820020000,
+            "maximum": 830002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "C07",
+            "minimum": 840020000,
+            "maximum": 850002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "C08",
+            "minimum": 860020000,
+            "maximum": 870002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "C09",
+            "minimum": 880020000,
+            "maximum": 890002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "C10",
+            "minimum": 900020000,
+            "maximum": 910002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "C11",
+            "minimum": 920020000,
+            "maximum": 930002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "C12",
+            "minimum": 940020000,
+            "maximum": 950002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "G01",
+            "minimum": 960020000,
+            "maximum": 970002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "G02",
+            "minimum": 980020000,
+            "maximum": 990002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "G03",
+            "minimum": 1000020000,
+            "maximum": 1010002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "G04",
+            "minimum": 1020020000,
+            "maximum": 1030002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "G05",
+            "minimum": 1040020000,
+            "maximum": 1050002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "G06",
+            "minimum": 1060020000,
+            "maximum": 1070002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "G07",
+            "minimum": 1080020000,
+            "maximum": 1090002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "G08",
+            "minimum": 1100020000,
+            "maximum": 1110002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "G09",
+            "minimum": 1120020000,
+            "maximum": 1130002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "G10",
+            "minimum": 1140020000,
+            "maximum": 1150002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "G11",
+            "minimum": 1160020000,
+            "maximum": 1170002999,
+            "reserved_seed_count": 1000000
+          },
+          {
+            "id": "G12",
+            "minimum": 1180020000,
+            "maximum": 1190002999,
+            "reserved_seed_count": 1000000
+          }
+        ]
+      }
+    },
+    {
+      "name": "Truth:complete sixteen correctly specified generators",
+      "passed": true
+    },
+    {
+      "name": "G01: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "G01: Gaussian population mean/SD identities",
+      "passed": true
+    },
+    {
+      "name": "G01: Gaussian assignment integration normalization",
+      "passed": true
+    },
+    {
+      "name": "G01: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "G01: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.3217477636659347,
+        "saved_integration_check": 0.0
+      }
+    },
+    {
+      "name": "G01: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "G01: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.25,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "G01: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "G01: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.8,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "G01: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "G02: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "G02: Gaussian population mean/SD identities",
+      "passed": true
+    },
+    {
+      "name": "G02: Gaussian assignment integration normalization",
+      "passed": true
+    },
+    {
+      "name": "G02: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "G02: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.09645218125332793,
+        "saved_integration_check": 0.0
+      }
+    },
+    {
+      "name": "G02: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "G02: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.25,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "G02: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "G02: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.7999999999999999,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "G02: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "G03: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "G03: Gaussian population mean/SD identities",
+      "passed": true
+    },
+    {
+      "name": "G03: Gaussian assignment integration normalization",
+      "passed": true
+    },
+    {
+      "name": "G03: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "G03: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.09357203837611822,
+        "saved_integration_check": 3.975320073124067e-12
+      }
+    },
+    {
+      "name": "G03: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "G03: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.25,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "G03: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "G03: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.8,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "G03: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "G04: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "G04: Gaussian population mean/SD identities",
+      "passed": true
+    },
+    {
+      "name": "G04: Gaussian assignment integration normalization",
+      "passed": true
+    },
+    {
+      "name": "G04: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "G04: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.8348293936802997,
+        "saved_integration_check": 0.0
+      }
+    },
+    {
+      "name": "G04: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "G04: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.25,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "G04: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "G04: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.7999999999999999,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "G04: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "G05: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "G05: Gaussian population mean/SD identities",
+      "passed": true
+    },
+    {
+      "name": "G05: Gaussian assignment integration normalization",
+      "passed": true
+    },
+    {
+      "name": "G05: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "G05: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.28129306287789324,
+        "saved_integration_check": 6.5991656583719305e-12
+      }
+    },
+    {
+      "name": "G05: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "G05: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.2499999999999998,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "G05: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "G05: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.7999999999999999,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "G05: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "G06: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "G06: Gaussian population mean/SD identities",
+      "passed": true
+    },
+    {
+      "name": "G06: Gaussian assignment integration normalization",
+      "passed": true
+    },
+    {
+      "name": "G06: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "G06: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.3275059927174693,
+        "saved_integration_check": 1.0340334144487429e-10
+      }
+    },
+    {
+      "name": "G06: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "G06: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.25,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "G06: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "G06: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.8,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "G06: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "G07: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "G07: Gaussian population mean/SD identities",
+      "passed": true
+    },
+    {
+      "name": "G07: Gaussian assignment integration normalization",
+      "passed": true
+    },
+    {
+      "name": "G07: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "G07: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.005660880391187126,
+        "saved_integration_check": 0.0
+      }
+    },
+    {
+      "name": "G07: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "G07: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.2499999999999998,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "G07: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "G07: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.8,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "G07: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "G08: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "G08: Gaussian population mean/SD identities",
+      "passed": true
+    },
+    {
+      "name": "G08: Gaussian assignment integration normalization",
+      "passed": true
+    },
+    {
+      "name": "G08: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "G08: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.13223781872993637,
+        "saved_integration_check": 8.720010824525559e-11
+      }
+    },
+    {
+      "name": "G08: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "G08: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.25,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "G08: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "G08: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.8,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "G08: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "C01: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "C01: LCA population probability identities",
+      "passed": true
+    },
+    {
+      "name": "C01: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "C01: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.12572074484568077,
+        "saved_integration_check": 0.0
+      }
+    },
+    {
+      "name": "C01: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "C01: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.25,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "C01: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "C01: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.8,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "C01: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "C02: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "C02: LCA population probability identities",
+      "passed": true
+    },
+    {
+      "name": "C02: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "C02: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 9.871107462573574e-05,
+        "saved_integration_check": 5.551115123125783e-16
+      }
+    },
+    {
+      "name": "C02: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "C02: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.2499999999999998,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "C02: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "C02: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.8,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "C02: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "C03: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "C03: LCA population probability identities",
+      "passed": true
+    },
+    {
+      "name": "C03: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "C03: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.03460129172416082,
+        "saved_integration_check": 0.0
+      }
+    },
+    {
+      "name": "C03: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "C03: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.2499999999999998,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "C03: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "C03: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.8,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "C03: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "C04: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "C04: LCA population probability identities",
+      "passed": true
+    },
+    {
+      "name": "C04: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "C04: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.08633940450434571,
+        "saved_integration_check": 4.440892098500626e-16
+      }
+    },
+    {
+      "name": "C04: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "C04: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.25,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "C04: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "C04: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.7999999999999999,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "C04: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "C05: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "C05: LCA population probability identities",
+      "passed": true
+    },
+    {
+      "name": "C05: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "C05: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.14649308555442728,
+        "saved_integration_check": 0.0
+      }
+    },
+    {
+      "name": "C05: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "C05: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.25,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "C05: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "C05: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.7999999999999999,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "C05: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "C06: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "C06: LCA population probability identities",
+      "passed": true
+    },
+    {
+      "name": "C06: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "C06: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.0010016279622365627,
+        "saved_integration_check": 2.220446049250313e-16
+      }
+    },
+    {
+      "name": "C06: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "C06: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.2499999999999998,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "C06: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "C06: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.8,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "C06: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "C07: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "C07: LCA population probability identities",
+      "passed": true
+    },
+    {
+      "name": "C07: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "C07: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.0016210531719701555,
+        "saved_integration_check": 6.661338147750939e-16
+      }
+    },
+    {
+      "name": "C07: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "C07: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.2499999999999998,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "C07: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "C07: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.7999999999999999,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "C07: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "C08: population assignment masses",
+      "passed": true
+    },
+    {
+      "name": "C08: LCA population probability identities",
+      "passed": true
+    },
+    {
+      "name": "C08: signed target/orientation identities",
+      "passed": true
+    },
+    {
+      "name": "C08: nonzero resolved primary contrast discrepancy",
+      "passed": true,
+      "detail": {
+        "absolute_contrast_discrepancy": 0.07052640328470125,
+        "saved_integration_check": 2.220446049250313e-16
+      }
+    },
+    {
+      "name": "C08: nuisance targets cannot determine boundary experiment",
+      "passed": true
+    },
+    {
+      "name": "C08: D0 at lambda=0.8",
+      "passed": true,
+      "detail": {
+        "D0": 1.25,
+        "state": "outside"
+      }
+    },
+    {
+      "name": "C08: D0 at lambda=1.0",
+      "passed": true,
+      "detail": {
+        "D0": 1.0,
+        "state": "boundary"
+      }
+    },
+    {
+      "name": "C08: D0 at lambda=1.25",
+      "passed": true,
+      "detail": {
+        "D0": 0.7999999999999999,
+        "state": "inside"
+      }
+    },
+    {
+      "name": "C08: all intended boundary states",
+      "passed": true
+    },
+    {
+      "name": "Release:independently calculated coverage counts434/463",
+      "passed": true
+    },
+    {
+      "name": "Release:error/availability gates37/25of500",
+      "passed": true
+    },
+    {
+      "name": "Type1: order statistics do not interpolate",
+      "passed": true
+    },
+    {
+      "name": "Envelope: no failures gives ordinary type1 percentile endpoints",
+      "passed": true
+    },
+    {
+      "name": "Envelope: exact nominal quantile boundary uses declared rank",
+      "passed": true
+    },
+    {
+      "name": "Envelope: four missing of199 retain finite95 endpoints",
+      "passed": true
+    },
+    {
+      "name": "Envelope: five missing of199 make both95 endpoints infinite",
+      "passed": true
+    },
+    {
+      "name": "Envelope: ten missing of199 make90 endpoints infinite",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=-100, CI=0.5",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=0, CI=0.5",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=1.5, CI=0.5",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=4.5, CI=0.5",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=100, CI=0.5",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=-100, CI=0.8",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=0, CI=0.8",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=1.5, CI=0.8",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=4.5, CI=0.8",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=100, CI=0.8",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=-100, CI=0.9",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=0, CI=0.9",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=1.5, CI=0.9",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=4.5, CI=0.9",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=100, CI=0.9",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=-100, CI=0.95",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=0, CI=0.95",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=1.5, CI=0.95",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=4.5, CI=0.95",
+      "passed": true
+    },
+    {
+      "name": "Envelope: completion=100, CI=0.95",
+      "passed": true
+    },
+    {
+      "name": "Decision fixture 1: adequate",
+      "passed": true
+    },
+    {
+      "name": "Decision fixture 2: inadequate",
+      "passed": true
+    },
+    {
+      "name": "Decision fixture 3: inadequate",
+      "passed": true
+    },
+    {
+      "name": "Decision fixture 4: indeterminate",
+      "passed": true
+    },
+    {
+      "name": "Decision fixture 5: indeterminate",
+      "passed": true
+    },
+    {
+      "name": "Decision fixture 6: unavailable",
+      "passed": true
+    },
+    {
+      "name": "Decision fixture 7: unavailable",
+      "passed": true
+    },
+    {
+      "name": "Denominators: abstentions retained; exact boundary enters both nulls",
+      "passed": true
+    },
+    {
+      "name": "Denominators: output states partition all attempts",
+      "passed": true
+    },
+    {
+      "name": "Reporting loss: truthful contrast versus large errors",
+      "passed": true
+    },
+    {
+      "name": "Inputs:not changed during verification",
+      "passed": true
+    }
+  ]
+}

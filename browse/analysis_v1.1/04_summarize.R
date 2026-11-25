@@ -1,0 +1,23 @@
+# Step 4: summarize the validation (runs automatically at the end of step 3; can be Sourced again).
+if (!exists("hadi_summarize")) for (f in c("hadi_core", "hadi_generate", "hadi_fit", "hadi_pilot", "hadi_validate", "hadi_summarize")) source(file.path("R", paste0(f, ".R")))
+test <- nzchar(Sys.getenv("HADI_VALID_TEST")); out <- Sys.getenv("HADI_VALID_OUT", "validation_out")
+proto <- file.path("..", "Protocol_2026-10-23")
+spec <- hadi_read_spec(file.path(proto, "analysis_specification.json"))
+amend <- jsonlite::fromJSON(file.path(proto, "protocol_amendment_v1.1.json"), simplifyVector = FALSE)
+s <- if (test) hadi_summarize(out, spec, amend, n_expected = 6, reps_expected = 601:606, n_boot = 200) else hadi_summarize(out, spec, amend)
+cat("\n===== VALIDATION SUMMARY =====\n")
+cat("Complete:", s$summary$complete, "| records:", s$summary$records, "of", s$summary$records_expected, "| no-report datasets:", s$summary$no_report_total, "\n")
+if (!isTRUE(s$summary$complete)) cat("WARNING: the record set is not complete; these numbers must not be reported as the study result.\n")
+if (!is.null(s$pooled)) {
+  g <- function(q) { r <- s$pooled[s$pooled$quantity == q, ]; sprintf("%.4f [97.5%% interval %.4f, %.4f]", r$estimate, r$lo975, r$hi975) }
+  h <- function(q) sprintf("%.4f", s$pooled$estimate[s$pooled$quantity == q])
+  cat("\nCo-primary comparison, 16 correctly specified configurations (P4 = HADI rule, P3 = conventional rule)\n")
+  cat("  Wrong interpretation: P3", h("wrong_P3"), "| P4", h("wrong_P4"), "| P4 - P3", g("wrong_P4_minus_P3"), "\n    margin-adjusted M", g("wrong_M"), "\n    ->", s$summary$co_primary_claims$wrong_interpretation, "\n")
+  cat("  Squared error:        P3", h("sq_P3"), "| P4", h("sq_P4"), "| P4 - P3", g("sq_P4_minus_P3"), "\n    margin-adjusted M", g("sq_M"), "\n    ->", s$summary$co_primary_claims$squared_error, "\n")
+  cat("  Joint:", s$summary$co_primary_claims$joint, "\n")
+  cat("\nPermission to report hard groups (pooled):", paste(POLICIES, vapply(POLICIES, function(p) h(paste0("permit_", p)), ""), collapse = " | "), "\n")
+  cat("False reassurance (clearly inadequate configurations):", paste(POLICIES, vapply(POLICIES, function(p) h(paste0("FR_", p)), ""), collapse = " | "), "\n")
+  cat("Erroneous refusal (clearly adequate configurations):  ", paste(POLICIES, vapply(POLICIES, function(p) h(paste0("ER_", p)), ""), collapse = " | "), "\n")
+} else cat("Pooled comparison unavailable:", s$summary$pooled_unavailable_reason, "\n")
+cat("\nTables saved in", file.path(out, "results"), "\n")
+if (test) cat("(TEST MODE: check replications 601-606; not study results)\n")

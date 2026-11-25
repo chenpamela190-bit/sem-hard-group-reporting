@@ -1,0 +1,1 @@
+`pisaUSA15.rda` is the dataset `pisaUSA15` copied unchanged from the R package tidyLPA, version 2.0.2 (CRAN, published 2026-02-25), file `data/pisaUSA15.rda`. It is included so the illustration runs without installing tidyLPA. The `carcinoma` dataset is read from the installed poLCA package.

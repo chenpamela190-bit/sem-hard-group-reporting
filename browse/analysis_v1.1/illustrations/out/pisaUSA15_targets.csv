@@ -1,0 +1,4 @@
+"target","observed","model_implied","model_implied_mc_se","tolerance","observed_within","model_implied_within"
+"prevalence, class 1",-0.00521263494287091,-0.00405798639434977,4.96268513685616e-05,0.02,TRUE,TRUE
+"profile, class 1, indicator 1",-0.0600458993031701,-0.035933966773676,0.000249567675360293,0.1,TRUE,TRUE
+"contrast, class K minus class 1, indicator 1",0.0910743563602929,0.110775870962956,0.000395536440894425,0.1,TRUE,FALSE
